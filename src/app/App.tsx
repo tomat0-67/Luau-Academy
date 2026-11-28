@@ -43,7 +43,7 @@ function Dashboard({ onLearn }: { onLearn: () => void }) {
     <div className="section-heading"><div><span className="eyebrow">POUR COMMENCER</span><h2>Ton parcours</h2></div><Badge tone="green">Disponible hors ligne</Badge></div>
     <Card className="course-overview">
       <div className="course-symbol"><Icon name="code" size={25} /></div>
-      <div className="course-overview-copy"><div className="course-meta"><Badge tone="blue">{tutorialCourse.level}</Badge><span><Icon name="clock" size={15} /> {tutorialCourse.estimatedMinutes} min</span></div><h3>{tutorialCourse.title}</h3><p>{tutorialCourse.description}</p><div className="course-facts"><span><Icon name="book" size={15} /> {tutorialCourse.lessons.length} leçons</span><span><Icon name="exercise" size={15} /> Exercices guidés</span></div></div>
+      <div className="course-overview-copy"><div className="course-meta"><Badge tone="blue">{tutorialCourse.level}</Badge><span><Icon name="clock" size={15} /> {tutorialCourse.estimatedMinutes} min</span></div><h3>{tutorialCourse.title}</h3><p>{tutorialCourse.description}</p><div className="course-facts"><span><Icon name="book" size={15} /> {tutorialCourse.lessons.length} modules</span><span><Icon name="exercise" size={15} /> Exercices et quiz</span></div></div>
       <Button className="course-open" onClick={onLearn}>Continuer <Icon name="arrow" size={18} /></Button>
     </Card>
 
