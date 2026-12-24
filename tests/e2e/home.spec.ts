@@ -4,12 +4,12 @@ test('navigates from the dashboard through the course and lesson', async ({ page
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Bonjour, apprenant.' })).toBeVisible()
   await page.getByRole('button', { name: 'Ouvrir la leçon' }).click()
-  await expect(page.getByRole('heading', { name: 'Préparer son environnement' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Introduction à la programmation' })).toBeVisible()
   await page.getByRole('button', { name: 'Suivant' }).click()
-  await expect(page.getByRole('heading', { name: 'Variables et valeurs' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Découverte de Luau' })).toBeVisible()
   await page.getByRole('button', { name: 'Marquer comme terminée' }).click()
   await page.goBack()
-  await expect(page.getByRole('heading', { name: 'Préparer son environnement' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Introduction à la programmation' })).toBeVisible()
 })
 
 test('opens the catalog and handles unknown routes', async ({ page }) => {
