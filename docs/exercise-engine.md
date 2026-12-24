@@ -1,17 +1,26 @@
 # Moteur d’exercices
 
-Le moteur dans `src/exercises` est indépendant des leçons du cours. `model.ts` décrit les huit types, `engine.ts` valide les réponses et `history.ts` conserve les résultats sur cet appareil. `bank.ts` fournit huit exemples pour illustrer le format.
+La banque dans `src/exercises/bank.ts` décrit huit types d’exercices. Le modèle et le validateur restent indépendants des pages et de Tauri.
 
-## Réponses et progression
-
-Les QCM, questions vrai ou faux, recherches d’erreur et questions de compréhension sont corrigés à partir des réponses définies dans la banque. Les indices apparaissent un à un. Une validation réussie rapporte les XP de l’exercice une seule fois. Les tentatives suivantes restent dans l’historique sans ajouter de XP.
+Les QCM, questions vrai ou faux, recherches d’erreur et questions de compréhension utilisent les réponses de la banque. Les indices apparaissent un à un. Une validation réussie rapporte les XP une seule fois. Les tentatives suivantes restent dans l’historique sans ajouter de XP.
 
 Le stockage utilise le stockage local de la webview ou du navigateur. Les XP des exercices sont affichés séparément des indicateurs de démonstration du dashboard.
 
 ## Exercices de programmation
 
-Les exercices de code décrivent une fonction, des arguments et des résultats attendus. `validateExercise` transmet ces données à un `LuauTestRunner` fourni par l’application. Le script de départ renvoie la fonction à tester. L’implémentation du runner doit exécuter les tests avec un véritable runtime Luau isolé et renvoyer un résultat par identifiant de test.
+Les exercices de code fournissent un script qui doit renvoyer la fonction à tester avec `return nomDeLaFonction`. Chaque cas contient des arguments et un résultat attendu. Le backend Tauri exécute le script avec la VM Luau native fournie par `mlua`, dans une nouvelle instance pour chaque cas. Le premier résultat de la fonction est comparé aux valeurs attendues. Les tableaux et objets sont comparés récursivement. Les erreurs et résultats de chaque cas sont affichés dans la page.
 
-Aucun runner Luau n’est intégré actuellement. La validation de code reste indisponible dans l’interface et aucune XP n’est attribuée dans ce cas. Le moteur ne valide pas le code par recherche de mots.
+Une limite de temps d’exécution de 500 ms par cas interrompt les boucles Luau longues. La VM s’exécute dans le processus de l’application et ne constitue pas une isolation au niveau du système d’exploitation. Les API Roblox ne sont pas disponibles. Dans le navigateur seul, la validation de programmation est indisponible et aucune XP n’est attribuée.
 
-Les tests Vitest couvrent les huit types et le contrat du runner avec un double de test. Ils ne constituent pas une exécution réelle de Luau. Une intégration avec le runtime devra ajouter des tests d’exécution réels.
+## Vérification
+
+À la racine du dépôt :
+
+```bash
+npm ci
+npm test
+npm run build
+cargo test --locked --manifest-path src-tauri/Cargo.toml --lib
+```
+
+Vitest vérifie le contrat de l’adaptateur et les types d’exercices. Les tests Rust exécutent les quatre corrections de la banque en Luau réel, ainsi que des cas de syntaxe invalide et de boucle longue. Vitest vérifie que les fixtures Rust restent synchronisées avec la banque. Les dépendances natives Tauri sont nécessaires pour compiler les tests Rust.
