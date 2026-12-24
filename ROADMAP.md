@@ -32,4 +32,4 @@ This roadmap records work not yet delivered; entries are not implemented feature
 
 - [x] Eight exercise types, hints, feedback, local attempts and one-time XP awards
 - [x] Programming test contract and unavailable state
-- [ ] Integrate and verify a real isolated Luau runtime for programming tests
+- [x] Integrate and verify a native Luau runtime for programming tests
