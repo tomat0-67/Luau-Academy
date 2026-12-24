@@ -218,3 +218,7 @@ Le build frontend, les tests Vitest et Playwright, `cargo check` et la compilati
 Le dashboard affiche la progression des leçons enregistrée sur cet appareil. Les XP, le niveau, la série et le temps sont des données de démonstration clairement indiquées. Le catalogue, les leçons, les exercices, les projets, les succès, le profil et les paramètres sont accessibles depuis la navigation.
 
 Les adresses des pages et les limites du Playground sont décrites dans [docs/navigation.md](docs/navigation.md).
+
+## Exercices
+
+Le moteur propose huit types d’exercices avec indices, corrections, tentatives et XP locales. La validation des exercices de programmation attend l’intégration du runtime Luau. Voir [le guide du moteur](docs/exercise-engine.md).
