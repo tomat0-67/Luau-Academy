@@ -1,0 +1,33 @@
+.exercise-bank-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--text-secondary); font-size: 13px; }
+.exercise-bank-toolbar select { min-height: 38px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); }
+.exercise-bank-toolbar select:focus-visible, .engine-code-input:focus-visible, .engine-options input:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.exercise-bank-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.exercise-bank-card { padding: 17px; }
+.exercise-bank-meta, .exercise-bank-footer, .engine-actions, .earned-xp-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.exercise-bank-card h2 { margin: 14px 0 5px; font-size: 17px; font-weight: 650; }
+.exercise-bank-card p, .exercise-history p, .engine-correction p, .runtime-note, .engine-attempts { color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+.exercise-bank-footer { justify-content: space-between; margin-top: 15px; padding-top: 10px; border-top: 1px solid var(--border); }
+.exercise-bank-footer > span { color: var(--text-muted); font-size: 12px; }
+.exercise-history { margin-top: 28px; }
+.exercise-history h2, .engine-correction h3, .engine-hints h3 { font-size: 16px; font-weight: 650; }
+.exercise-history ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.exercise-history li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.exercise-history li > div { display: grid; gap: 3px; font-size: 13px; }
+.exercise-history li span:not(.badge) { color: var(--text-muted); font-size: 11px; }
+.engine-exercise { display: grid; gap: 15px; max-width: 800px; padding: clamp(16px, 3vw, 26px); }
+.engine-statement { margin: 0; font-size: 16px; line-height: 1.6; }
+.engine-options { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.engine-options legend, .engine-label { margin-bottom: 8px; color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.engine-options label { display: flex; min-height: 44px; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-inset); cursor: pointer; }
+.engine-options label:has(input:checked) { border-color: var(--violet); background: var(--violet-soft); }
+.engine-options input { accent-color: var(--violet-strong); }
+.engine-code-input { width: 100%; min-height: 180px; padding: 12px; resize: vertical; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--surface-inset); color: var(--text); font-family: ui-monospace, monospace; font-size: 14px; line-height: 1.6; }
+.runtime-note, .engine-attempts { margin: 0; }
+.engine-feedback, .engine-hints, .engine-correction { padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-inset); }
+.engine-feedback.passed { border-color: var(--green); }.engine-feedback.failed { border-color: var(--violet); }
+.engine-feedback p, .engine-feedback small { color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+.engine-hints ol { margin: 8px 0 0; padding-left: 20px; color: var(--text-secondary); font-size: 13px; line-height: 1.7; }
+.engine-correction { display: grid; gap: 8px; }
+.earned-xp-line { margin-bottom: 12px; color: var(--text-secondary); font-size: 13px; }
+.earned-xp-line strong { color: var(--violet); }
+@media (max-width: 760px) { .exercise-bank-list { grid-template-columns: 1fr; } }
