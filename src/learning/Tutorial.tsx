@@ -57,14 +57,14 @@ export function Tutorial({ initialLessonId, onLessonChange }: { initialLessonId?
       <article aria-labelledby="lesson-title" className="lesson-article">
         <div className="lesson-topline"><Badge tone="blue">LEÇON {String(activeIndex + 1).padStart(2, '0')} <span>/ {String(tutorialCourse.lessons.length).padStart(2, '0')}</span></Badge>{isCompleted && <Badge tone="green"><Icon name="check" size={13} /> Terminée</Badge>}</div>
         <h2 id="lesson-title">{lesson.title}</h2>
-        <p className="lesson-objective"><Icon name="spark" size={16} /> {lesson.objective}</p>
+        <p className="lesson-objective"><Icon name="spark" size={16} /> {lesson.objectives.join(' · ')}</p>
 
         <div className="lesson-body">
-          <div className="lesson-explanation">{lesson.explanation.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+          <div className="lesson-explanation">{lesson.explanations.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
           {lesson.steps && <section className="lesson-steps" aria-label="Étapes pratiques"><h3><span className="step-icon"><Icon name="projects" size={17} /></span>À faire dans Roblox Studio</h3><ol>{lesson.steps.map((step) => <li key={step}>{step}</li>)}</ol></section>}
           <CodeBlock code={lesson.code} />
-          <section className="exercise-panel" aria-label="Exercice de la leçon"><div className="exercise-heading"><span className="exercise-icon"><Icon name="exercise" /></span><div><span className="eyebrow">À TOI D’ESSAYER</span><h3>Petit exercice</h3></div></div><p>{lesson.exercise}</p><Button variant="secondary" size="sm" aria-expanded={showSolution} onClick={() => setShowSolution((visible) => !visible)}>{showSolution ? 'Masquer une proposition' : 'Afficher une proposition'}</Button>{showSolution && <CodeBlock code={lesson.solution} label="Proposition de correction" />}</section>
-          {lesson.nextSteps && <p className="lesson-next"><strong>Pour continuer</strong><span>{lesson.nextSteps}</span></p>}
+          <section className="exercise-panel" aria-label="Exercice de la leçon"><div className="exercise-heading"><span className="exercise-icon"><Icon name="exercise" /></span><div><span className="eyebrow">À TOI D’ESSAYER</span><h3>Petit exercice</h3></div></div><p>{lesson.exercise.prompt}</p><Button variant="secondary" size="sm" aria-expanded={showSolution} onClick={() => setShowSolution((visible) => !visible)}>{showSolution ? 'Masquer une proposition' : 'Afficher une proposition'}</Button>{showSolution && <CodeBlock code={lesson.exercise.solution} label="Proposition de correction" />}</section>
+          {lesson.nextLesson && <p className="lesson-next"><strong>Pour continuer</strong><span>{lesson.nextLesson}</span></p>}
         </div>
 
         <footer className="lesson-actions"><Button disabled={activeIndex === 0} onClick={() => selectLesson(activeIndex - 1)}><span className="previous-arrow">←</span> Précédent</Button><div className="lesson-actions-end"><Button variant={isCompleted ? 'secondary' : 'ghost'} aria-pressed={isCompleted} onClick={toggleCompleted}>{isCompleted ? <><Icon name="check" size={17} /> Terminée</> : 'Marquer comme terminée'}</Button><Button variant="primary" disabled={activeIndex === tutorialCourse.lessons.length - 1} onClick={() => selectLesson(activeIndex + 1)}>Suivant <Icon name="arrow" size={17} /></Button></div></footer>
