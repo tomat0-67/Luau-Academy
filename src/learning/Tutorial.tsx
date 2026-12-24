@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Badge, Button, Card, CodeBlock, Field, Icon, ProgressBar } from '../components/ui'
 import { tutorialCourse } from './course'
-import { readCompletedLessonIds, rememberLesson, writeCompletedLessonIds } from './progress'
+import { readCompletedLessonIds, readLegacyLessonIds, rememberLesson } from './progress'
+import { validateLesson } from '../progression/store'
+import { progressionConfig } from '../progression/config'
 
 export function Tutorial({ initialLessonId, onLessonChange }: { initialLessonId?: string; onLessonChange?: (lessonId: string) => void }) {
   const [activeIndex, setActiveIndex] = useState(() => Math.max(0, tutorialCourse.lessons.findIndex((item) => item.id === initialLessonId)))
   const [completedLessons, setCompletedLessons] = useState<string[]>(readCompletedLessonIds)
   const [showSolution, setShowSolution] = useState(false)
   const [query, setQuery] = useState('')
+  const [answer, setAnswer] = useState<number | null>(null)
+  const [quizMessage, setQuizMessage] = useState('')
   const lesson = tutorialCourse.lessons[activeIndex]
   useEffect(() => { rememberLesson(lesson.id) }, [lesson.id])
   const isCompleted = completedLessons.includes(lesson.id)
@@ -17,15 +21,18 @@ export function Tutorial({ initialLessonId, onLessonChange }: { initialLessonId?
   function selectLesson(index: number) {
     setActiveIndex(index)
     setShowSolution(false)
+    setAnswer(null)
+    setQuizMessage('')
     onLessonChange?.(tutorialCourse.lessons[index].id)
   }
 
-  function toggleCompleted() {
-    const next = isCompleted
-      ? completedLessons.filter((lessonId) => lessonId !== lesson.id)
-      : [...completedLessons, lesson.id]
-    setCompletedLessons(next)
-    writeCompletedLessonIds(next)
+  function submitQuiz() {
+    if (answer === null) return
+    const result = validateLesson(lesson.id, answer)
+    if (!result.correct) { setQuizMessage('Réponse incorrecte. Essaie une autre réponse.'); return }
+    if (!result.saved) { setQuizMessage('Le stockage local est indisponible. Réessaie.'); return }
+    setCompletedLessons(readCompletedLessonIds())
+    setQuizMessage(`Leçon validée · +${result.awarded} XP. ${lesson.quiz.explanation}`)
   }
 
   return <section aria-label="Tutoriel Luau" className="tutorial-page">
@@ -64,12 +71,21 @@ export function Tutorial({ initialLessonId, onLessonChange }: { initialLessonId?
           {lesson.steps && <section className="lesson-steps" aria-label="Étapes pratiques"><h3><span className="step-icon"><Icon name="projects" size={17} /></span>À faire dans Roblox Studio</h3><ol>{lesson.steps.map((step) => <li key={step}>{step}</li>)}</ol></section>}
           <CodeBlock code={lesson.code} />
           <section className="exercise-panel" aria-label="Exercice de la leçon"><div className="exercise-heading"><span className="exercise-icon"><Icon name="exercise" /></span><div><span className="eyebrow">À TOI D’ESSAYER</span><h3>Petit exercice</h3></div></div><p>{lesson.exercise.prompt}</p><Button variant="secondary" size="sm" aria-expanded={showSolution} onClick={() => setShowSolution((visible) => !visible)}>{showSolution ? 'Masquer une proposition' : 'Afficher une proposition'}</Button>{showSolution && <CodeBlock code={lesson.exercise.solution} label="Proposition de correction" />}</section>
+          <section className="lesson-quiz" aria-label="Quiz de validation">
+            <h3>Quiz de validation</h3>
+            {readLegacyLessonIds().includes(lesson.id) && !isCompleted && <p>Cette ancienne leçon marquée comme terminée peut être validée par le quiz pour gagner ses XP.</p>}
+            <fieldset><legend>{lesson.quiz.question}</legend>
+              {lesson.quiz.choices.map((choice, index) => <label key={choice}><input type="radio" name="lesson-quiz" checked={answer === index} onChange={() => { setAnswer(index); setQuizMessage('') }} /> {choice}</label>)}
+            </fieldset>
+            <Button variant="primary" disabled={answer === null || isCompleted} onClick={submitQuiz}>Valider la leçon · {progressionConfig.lessonXp} XP</Button>
+            {quizMessage && <p role="status">{quizMessage}</p>}
+          </section>
           {lesson.nextLesson && <p className="lesson-next"><strong>Pour continuer</strong><span>{lesson.nextLesson}</span></p>}
         </div>
 
-        <footer className="lesson-actions"><Button disabled={activeIndex === 0} onClick={() => selectLesson(activeIndex - 1)}><span className="previous-arrow">←</span> Précédent</Button><div className="lesson-actions-end"><Button variant={isCompleted ? 'secondary' : 'ghost'} aria-pressed={isCompleted} onClick={toggleCompleted}>{isCompleted ? <><Icon name="check" size={17} /> Terminée</> : 'Marquer comme terminée'}</Button><Button variant="primary" disabled={activeIndex === tutorialCourse.lessons.length - 1} onClick={() => selectLesson(activeIndex + 1)}>Suivant <Icon name="arrow" size={17} /></Button></div></footer>
+        <footer className="lesson-actions"><Button disabled={activeIndex === 0} onClick={() => selectLesson(activeIndex - 1)}><span className="previous-arrow">←</span> Précédent</Button><div className="lesson-actions-end">{isCompleted && <Badge tone="green"><Icon name="check" size={17} /> Terminée</Badge>}<Button variant="primary" disabled={activeIndex === tutorialCourse.lessons.length - 1} onClick={() => selectLesson(activeIndex + 1)}>Suivant <Icon name="arrow" size={17} /></Button></div></footer>
       </article>
     </div>
-    <p className="learning-disclaimer">Les exemples Luau sont à tester dans Roblox Studio. Cette version de Luau Academy n’exécute pas encore le code.</p>
+    <p className="learning-disclaimer">Les exemples liés à Roblox sont à tester dans Studio. Le Playground exécute du Luau et une simulation partielle.</p>
   </section>
 }
