@@ -12,7 +12,8 @@ This roadmap records work not yet delivered; entries are not implemented feature
 - [x] Linux desktop development path and mobile setup instructions
 - [x] Responsive application shell with desktop sidebar and touch-friendly mobile navigation
 - [x] Shared design tokens, reusable interface primitives, dark and light themes, and reduced-motion preference
-- [x] Dashboard and existing learning path screens; unfinished sections are clearly marked as unavailable
+- [x] Dashboard and routed course, lesson, exercise, project, achievement, profile and settings pages
+- [x] CodeMirror playground with local draft editing and saving
 - [ ] Validate desktop build on Windows
 - [ ] Generate and validate Android project on Android SDK host
 - [ ] Generate and validate iOS project on macOS/Xcode host
@@ -21,7 +22,7 @@ This roadmap records work not yet delivered; entries are not implemented feature
 
 - [ ] Content model, course navigation, lessons and quizzes
 - [ ] Exercise authoring and correction flow
-- [ ] CodeMirror Luau editing experience
+- [ ] Luau syntax support and runtime integration in the CodeMirror editor
 - [ ] Integrate the genuine Luau VM with explicit sandbox controls
 - [ ] Local database schema, migrations, and offline progress storage
 - [ ] Projects, progression, achievements, and statistics
