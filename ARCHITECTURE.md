@@ -51,7 +51,7 @@ Linux and Windows desktop builds use Tauri's desktop targets. Android project ge
 
 `src/app/router.ts` maps browser history paths to typed routes. Pages load on demand under a suspense fallback and a route error boundary. `src/pages` contains the dashboard, catalog, course and lesson views, exercises, projects, achievements, profile, settings, and the playground.
 
-Lesson completion, the last opened lesson, and the local profile use browser storage. Dashboard XP, level, streak, and time are explicitly labelled demonstration values. The playground uses CodeMirror and local file storage. Tauri executes through mlua and the browser uses luau-web in a Worker. See [the playground guide](docs/playground.md). See [navigation details](docs/navigation.md).
+Lesson completion, the last opened lesson, and the local profile use browser storage. The progression store derives XP, levels, achievements and streaks from validated activities and foreground learning time. See [progression](docs/progression.md). The playground uses CodeMirror and local file storage. Tauri executes through mlua and the browser uses luau-web in a Worker. See [the playground guide](docs/playground.md). See [navigation details](docs/navigation.md).
 
 ## Exercise engine
 
