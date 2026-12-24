@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   clearScreen: false,
+  worker: { format: 'es' },
+  optimizeDeps: { include: ['luau-web'] },
   server: {
     host: '0.0.0.0',
     port: 1420,
