@@ -22,8 +22,8 @@ This roadmap records work not yet delivered; entries are not implemented feature
 
 - [ ] Content model, course navigation, lessons and quizzes
 - [ ] Exercise authoring and correction flow
-- [ ] Luau syntax support and runtime integration in the CodeMirror editor
-- [ ] Integrate the genuine Luau VM with explicit sandbox controls
+- [x] Luau syntax support and runtime integration in the CodeMirror editor
+- [ ] Evaluate process-level isolation and configurable memory limits for the Luau runtime
 - [ ] Local database schema, migrations, and offline progress storage
 - [ ] Projects, progression, achievements, and statistics
 - [ ] Responsive mobile interaction review and platform-specific QA
