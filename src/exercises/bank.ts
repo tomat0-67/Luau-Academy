@@ -1,0 +1,77 @@
+import type { Exercise } from './model'
+
+// Examples for the exercise engine, based on the topics in the existing course.
+export const exerciseBank: Exercise[] = [
+  {
+    id: 'qcm-variables', type: 'multiple-choice', difficulty: 'beginner', xp: 10,
+    title: 'Une variable locale', description: 'Choisir une déclaration Luau.',
+    statement: 'Quelle déclaration crée une variable locale nommée score ?',
+    options: [
+      { id: 'a', label: 'local score = 10', feedback: 'local limite la portée de la variable au bloc.' },
+      { id: 'b', label: 'score == 10', feedback: '== compare deux valeurs.' },
+      { id: 'c', label: 'print(score)', feedback: 'print affiche une valeur.' },
+    ], correctOptionId: 'a', correction: 'local score = 10',
+    explanation: 'Le mot local déclare une variable dans la portée courante.',
+    hints: ['Cherche le mot qui indique une portée locale.', 'La déclaration commence par local.'],
+  },
+  {
+    id: 'vrai-faux-index', type: 'true-false', difficulty: 'beginner', xp: 10,
+    title: 'Index d’une liste', description: 'Vérifier une règle sur les tables.',
+    statement: 'Dans une liste Luau séquentielle, le premier élément est à l’index 1.', correctAnswer: true,
+    feedback: { true: 'Les listes séquentielles commencent à 1.', false: 'En Luau, le premier index conventionnel d’une liste est 1.' },
+    correction: 'local items = {"Clé", "Pièce"}\nprint(items[1])', explanation: 'items[1] désigne le premier élément de cette liste.',
+    hints: ['Pense à l’accès au premier élément avec des crochets.', 'Le premier index de la liste est 1.'],
+  },
+  {
+    id: 'completer-somme', type: 'complete-code', difficulty: 'beginner', xp: 20,
+    title: 'Compléter une somme', description: 'Compléter le corps d’une fonction.',
+    statement: 'Complète add pour renvoyer la somme de a et b. Garde le nom de la fonction.',
+    starterCode: 'local function add(a, b)\n    -- Complète cette ligne\nend\nreturn add', entryPoint: 'add',
+    tests: [{ id: 'positive', label: 'Deux nombres positifs', args: [2, 3], expected: 5 }, { id: 'negative', label: 'Un nombre négatif', args: [-4, 2], expected: -2 }],
+    correction: 'local function add(a, b)\n    return a + b\nend\nreturn add',
+    explanation: 'return transmet le résultat de l’addition à l’appelant.', hints: ['Une fonction renvoie une valeur avec return.', 'Utilise l’opérateur + entre a et b.'],
+  },
+  {
+    id: 'erreur-comparaison', type: 'find-error', difficulty: 'beginner', xp: 15,
+    title: 'Repérer une comparaison', description: 'Identifier l’erreur dans une condition.',
+    statement: 'Quelle ligne contient une comparaison incorrecte ?', code: 'local score = 10\nif score = 10 then\n    print("Égalité")\nend',
+    options: [{ id: '1', label: 'Ligne 1', feedback: 'La déclaration locale est valide.' }, { id: '2', label: 'Ligne 2', feedback: 'Une comparaison utilise ==.' }, { id: '3', label: 'Ligne 3', feedback: 'print est valide ici.' }],
+    correctOptionId: '2', correction: 'if score == 10 then\n    print("Égalité")\nend',
+    explanation: '= affecte une valeur. == compare deux valeurs.', hints: ['Regarde la condition après if.', 'L’égalité se teste avec deux signes =.'],
+  },
+  {
+    id: 'fonction-produit', type: 'write-function', difficulty: 'intermediate', xp: 30,
+    title: 'Écrire multiply', description: 'Définir une fonction à deux paramètres.',
+    statement: 'Écris une fonction multiply qui renvoie le produit de deux nombres. Renvoie la fonction à la fin du script.',
+    starterCode: 'local function multiply(a, b)\n    -- À écrire\nend\nreturn multiply', entryPoint: 'multiply',
+    tests: [{ id: 'positive', label: 'Produit positif', args: [6, 7], expected: 42 }, { id: 'zero', label: 'Produit par zéro', args: [9, 0], expected: 0 }, { id: 'negative', label: 'Produit négatif', args: [-3, 4], expected: -12 }],
+    correction: 'local function multiply(a, b)\n    return a * b\nend\nreturn multiply',
+    explanation: 'L’opérateur * multiplie les deux paramètres.', hints: ['La multiplication utilise *.', 'Renvoie a * b depuis la fonction.'],
+  },
+  {
+    id: 'corriger-bonus', type: 'fix-program', difficulty: 'intermediate', xp: 30,
+    title: 'Corriger un bonus', description: 'Réparer un calcul incorrect.',
+    statement: 'La fonction bonus doit ajouter 5 au score reçu. Corrige le calcul et renvoie la fonction.',
+    starterCode: 'local function bonus(score)\n    return score - 5\nend\nreturn bonus', entryPoint: 'bonus',
+    tests: [{ id: 'zero', label: 'Score nul', args: [0], expected: 5 }, { id: 'score', label: 'Score existant', args: [12], expected: 17 }],
+    correction: 'local function bonus(score)\n    return score + 5\nend\nreturn bonus',
+    explanation: 'Le programme soustrait 5 alors que le bonus doit les ajouter.', hints: ['Compare le signe du calcul avec le résultat attendu.', 'Remplace la soustraction par une addition.'],
+  },
+  {
+    id: 'defi-seuil', type: 'challenge', difficulty: 'advanced', xp: 50,
+    title: 'Défi du seuil', description: 'Classer un score avec plusieurs conditions.',
+    statement: 'Écris classify(score). Renvoie "or" à partir de 100, "argent" à partir de 50 et "bronze" sinon. Renvoie la fonction à la fin.',
+    starterCode: 'local function classify(score)\n    -- À écrire\nend\nreturn classify', entryPoint: 'classify',
+    tests: [{ id: 'bronze', label: 'Sous 50', args: [49], expected: 'bronze' }, { id: 'silver', label: 'Seuil de 50', args: [50], expected: 'argent' }, { id: 'gold', label: 'Seuil de 100', args: [100], expected: 'or' }],
+    correction: 'local function classify(score)\n    if score >= 100 then\n        return "or"\n    elseif score >= 50 then\n        return "argent"\n    end\n    return "bronze"\nend\nreturn classify',
+    explanation: 'Teste le seuil le plus élevé en premier pour éviter de classer 100 en argent.', hints: ['Commence par le seuil le plus élevé.', 'Utilise if, elseif puis un return pour le dernier cas.'],
+  },
+  {
+    id: 'lecture-boucle', type: 'code-comprehension', difficulty: 'intermediate', xp: 20,
+    title: 'Lire une boucle', description: 'Déduire le résultat d’un script.',
+    statement: 'Quelle valeur est affichée ?', code: 'local total = 0\nfor i = 1, 3 do\n    total = total + i\nend\nprint(total)',
+    options: [{ id: '3', label: '3', feedback: 'La boucle additionne chaque valeur de i.' }, { id: '6', label: '6', feedback: '1 + 2 + 3 vaut 6.' }, { id: '0', label: '0', feedback: 'total change à chaque itération.' }],
+    correctOptionId: '6', correction: '0 + 1 + 2 + 3 = 6', explanation: 'La boucle passe par 1, 2 et 3 et les additionne.',
+    hints: ['Note total après chaque tour.', 'Les trois additions sont 1, 2 et 3.'],
+  },
+]

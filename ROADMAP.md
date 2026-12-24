@@ -27,3 +27,9 @@ This roadmap records work not yet delivered; entries are not implemented feature
 - [ ] Local database schema, migrations, and offline progress storage
 - [ ] Projects, progression, achievements, and statistics
 - [ ] Responsive mobile interaction review and platform-specific QA
+
+## Exercise engine
+
+- [x] Eight exercise types, hints, feedback, local attempts and one-time XP awards
+- [x] Programming test contract and unavailable state
+- [ ] Integrate and verify a real isolated Luau runtime for programming tests
