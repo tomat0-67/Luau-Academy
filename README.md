@@ -1,6 +1,6 @@
 # Luau Academy
 
-Application gratuite et open source pour apprendre Luau et le développement Roblox. Le dépôt fournit actuellement la fondation Tauri 2, React et TypeScript. Les cours, l’exécution Luau, la progression et les versions mobiles ne sont pas encore implémentés.
+Application gratuite et open source pour apprendre Luau et le développement Roblox. Le dépôt fournit une application Tauri 2, React et TypeScript avec un cursus et un moteur d’exercices.
 
 ## Prérequis
 
@@ -151,7 +151,7 @@ L’application contient un cursus hors ligne de 28 modules progressifs, d’env
 
 Les fiches pédagogiques sont regroupées par domaine dans `content/courses/luau-fondamentaux/` et chargées automatiquement par `src/learning/course.ts`. Pour ajouter un module, ajoute une entrée typée dans un fichier de contenu avec un identifiant et un numéro d’ordre uniques, puis relie-la à la suite du parcours avec `nextLessonId`. Le chargement vérifie aussi les références des quiz et le nombre d’explications ligne par ligne.
 
-Les exemples de code sont étudiés et copiés dans Roblox Studio; cette version de Luau Academy ne les exécute pas. Roblox propose officiellement Studio pour Windows et macOS, pas Linux. Les instructions Roblox de ce parcours nécessitent donc Studio sur un ordinateur pris en charge. Voir la [configuration officielle de Roblox Studio](https://create.roblox.com/docs/studio/setup), la [référence Luau](https://luau.org/syntax/) et la [documentation de sécurité client-serveur](https://create.roblox.com/docs/scripting/security/client-server-boundary).
+Les exemples de cours sont étudiés et copiés dans Roblox Studio. Les exercices de programmation sont exécutés dans la VM Luau native de Tauri. Roblox propose officiellement Studio pour Windows et macOS, pas Linux. Les instructions Roblox de ce parcours nécessitent donc Studio sur un ordinateur pris en charge. Voir la [configuration officielle de Roblox Studio](https://create.roblox.com/docs/studio/setup), la [référence Luau](https://luau.org/syntax/) et la [documentation de sécurité client-serveur](https://create.roblox.com/docs/scripting/security/client-server-boundary).
 
 ## Windows 10/11
 
@@ -205,7 +205,7 @@ npm run ios:dev
 - `src/` contient l’interface et les modules applicatifs; `src-tauri/` le backend Rust; `content/` les contenus pédagogiques; `runtime/luau/` est réservé au vrai runtime Luau.
 - SQLite est préparé par le plugin Rust, mais aucun schéma ni service de stockage applicatif n’est encore livré.
 - Le Playground utilise CodeMirror 6 pour éditer et enregistrer un brouillon local. L’exécution Luau reste à intégrer.
-- Aucun faux interpréteur Luau n’est utilisé. L’exécution réelle du code apprenant reste à implémenter.
+- Les exercices de programmation utilisent une VM Luau native. Le Playground reste un éditeur de brouillon.
 
 Voir [ARCHITECTURE.md](ARCHITECTURE.md) et [ROADMAP.md](ROADMAP.md) pour les limites actuelles et les phases prévues.
 
@@ -221,4 +221,4 @@ Les adresses des pages et les limites du Playground sont décrites dans [docs/na
 
 ## Exercices
 
-Le moteur propose huit types d’exercices avec indices, corrections, tentatives et XP locales. La validation des exercices de programmation attend l’intégration du runtime Luau. Voir [le guide du moteur](docs/exercise-engine.md).
+Le moteur propose huit types d’exercices avec indices, corrections, tentatives et XP locales. La validation des exercices de programmation utilise la VM Luau native dans l’application Tauri. Voir [le guide du moteur](docs/exercise-engine.md).

@@ -1,0 +1,111 @@
+[
+  {
+    "source": "local function add(a, b)\n    return a + b\nend\nreturn add",
+    "entryPoint": "add",
+    "tests": [
+      {
+        "id": "positive",
+        "label": "Deux nombres positifs",
+        "args": [
+          2,
+          3
+        ],
+        "expected": 5
+      },
+      {
+        "id": "negative",
+        "label": "Un nombre négatif",
+        "args": [
+          -4,
+          2
+        ],
+        "expected": -2
+      }
+    ]
+  },
+  {
+    "source": "local function multiply(a, b)\n    return a * b\nend\nreturn multiply",
+    "entryPoint": "multiply",
+    "tests": [
+      {
+        "id": "positive",
+        "label": "Produit positif",
+        "args": [
+          6,
+          7
+        ],
+        "expected": 42
+      },
+      {
+        "id": "zero",
+        "label": "Produit par zéro",
+        "args": [
+          9,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "id": "negative",
+        "label": "Produit négatif",
+        "args": [
+          -3,
+          4
+        ],
+        "expected": -12
+      }
+    ]
+  },
+  {
+    "source": "local function bonus(score)\n    return score + 5\nend\nreturn bonus",
+    "entryPoint": "bonus",
+    "tests": [
+      {
+        "id": "zero",
+        "label": "Score nul",
+        "args": [
+          0
+        ],
+        "expected": 5
+      },
+      {
+        "id": "score",
+        "label": "Score existant",
+        "args": [
+          12
+        ],
+        "expected": 17
+      }
+    ]
+  },
+  {
+    "source": "local function classify(score)\n    if score >= 100 then\n        return \"or\"\n    elseif score >= 50 then\n        return \"argent\"\n    end\n    return \"bronze\"\nend\nreturn classify",
+    "entryPoint": "classify",
+    "tests": [
+      {
+        "id": "bronze",
+        "label": "Sous 50",
+        "args": [
+          49
+        ],
+        "expected": "bronze"
+      },
+      {
+        "id": "silver",
+        "label": "Seuil de 50",
+        "args": [
+          50
+        ],
+        "expected": "argent"
+      },
+      {
+        "id": "gold",
+        "label": "Seuil de 100",
+        "args": [
+          100
+        ],
+        "expected": "or"
+      }
+    ]
+  }
+]

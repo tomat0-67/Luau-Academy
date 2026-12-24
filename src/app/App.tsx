@@ -6,6 +6,7 @@ import { RouteErrorBoundary } from './RouteErrorBoundary'
 import { LoadingState, NotFoundPage, RouteErrorPage } from '../pages/AppStates'
 import { SettingsPanel } from '../pages/SettingsPanel'
 import { exerciseBank } from '../exercises/bank'
+import { getLuauRunner } from '../exercises/luauRunner'
 
 const DashboardPage = lazy(() => import('../pages/DashboardPage').then((module) => ({ default: module.DashboardPage })))
 const CatalogPage = lazy(() => import('../pages/CatalogPage').then((module) => ({ default: module.CatalogPage })))
@@ -56,7 +57,7 @@ function RouteView({ route, navigate, displayName, onDisplayNameChange, theme, o
     case 'lesson': return <LessonPage lessonId={route.lessonId} navigate={navigate} />
     case 'exercises': return <ExercisesPage navigate={navigate} />
     case 'exercise': return exerciseBank.some((exercise) => exercise.id === route.lessonId)
-      ? <ExerciseEnginePage exerciseId={route.lessonId} navigate={navigate} />
+      ? <ExerciseEnginePage key={route.lessonId} exerciseId={route.lessonId} navigate={navigate} runner={getLuauRunner()} />
       : <ExerciseDetailPage lessonId={route.lessonId} navigate={navigate} />
     case 'playground': return <PlaygroundPage />
     case 'projects': return <ProjectsPage navigate={navigate} />
