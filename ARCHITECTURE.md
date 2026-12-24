@@ -8,7 +8,7 @@
 - **Editor preparation:** CodeMirror 6 dependency is present. The editor package is not wired into a screen yet.
 - **Tests:** Vitest + jsdom for UI units and Playwright for browser end-to-end checks.
 - **Content:** lessons and exercises are kept in `content/`; UI domains live in their own `src/` modules.
-- **Runtime:** `runtime/luau` is reserved for a real Luau VM integration. No interpreter mock is permitted.
+- **Runtime:** programming exercises use the native Luau VM through mlua in `src-tauri/src/luau_exercises.rs`.
 
 ## Boundaries
 
@@ -17,7 +17,7 @@ React pages/components -> typed frontend services -> Tauri commands/plugins -> R
                              content loaders -> versioned content/ files
 ```
 
-Keep presentation components independent of platform APIs. Put native storage, filesystem, and other Tauri access behind `src/services` and `src/storage`. Content should remain data-driven and separate from UI code. Never execute learner code until a real Luau runtime and its sandboxing model are integrated.
+Keep presentation components independent of platform APIs. Put native storage, filesystem, and other Tauri access behind `src/services` and `src/storage`. Content should remain data-driven and separate from UI code. Programming exercises use a fresh Luau VM per test in the native application process. The playground remains an editor for local drafts.
 
 ## Directory map
 
@@ -55,4 +55,4 @@ Lesson completion, the last opened lesson, and the local profile use browser sto
 
 ## Exercise engine
 
-`src/exercises` contains the exercise model, sample bank, validation and local result history. Programming validation accepts a `LuauTestRunner` adapter. No Luau runner is currently integrated. See [the engine guide](docs/exercise-engine.md).
+`src/exercises` contains the exercise model, sample bank, validation and local result history. Programming validation accepts a `LuauTestRunner` adapter. The Tauri command in `src-tauri/src/luau_exercises.rs` runs each case in a fresh native Luau VM through mlua. It runs in the application process. See [the engine guide](docs/exercise-engine.md).
