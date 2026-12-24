@@ -4,6 +4,7 @@ import { PlaygroundEditor } from '../editor/PlaygroundEditor'
 import { startProgram, type ProgramHandle, type ProgramResult } from '../runtime/playground'
 import { blank, normalizeFileName, readWorkspace, saveWorkspace, starter } from '../runtime/workspace'
 import { PageHeader } from './PageParts'
+import { recordProgramRun } from '../progression/store'
 
 export function PlaygroundPage() {
   const [workspace, setWorkspace] = useState(readWorkspace)
@@ -71,6 +72,7 @@ export function PlaygroundPage() {
       const handle = startProgram(active.source)
       run.current = handle
       const output = await handle.result
+      if (output.status === 'finished' && active.source.trim()) recordProgramRun()
       if (mounted.current) setResult(output)
     } catch (error) {
       if (mounted.current) setResult({ status: 'error', elapsedMs: 0, lines: [{ kind: 'error', text: String(error) }] })
