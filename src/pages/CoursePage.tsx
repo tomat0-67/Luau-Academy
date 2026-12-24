@@ -17,7 +17,7 @@ export function CoursePage({ courseId, navigate }: { courseId: string; navigate:
     <div className="course-outline-heading"><div><span className="eyebrow">CONTENU DU PARCOURS</span><h2>Leçons</h2></div><span>{completed.length}/{tutorialCourse.lessons.length} terminées</span></div>
     <div className="course-lesson-list">{tutorialCourse.lessons.map((lesson, index) => {
       const done = completed.includes(lesson.id)
-      return <Card as="article" className="course-lesson-row" key={lesson.id}><span className={`lesson-number ${done ? 'is-done' : ''}`}>{done ? <Icon name="check" size={14} /> : String(index + 1).padStart(2, '0')}</span><div className="course-lesson-copy"><h3>{lesson.title}</h3><p>{lesson.objective}</p></div><Button size="sm" onClick={() => navigate(`/lessons/${lesson.id}`)}>{done ? 'Revoir' : 'Ouvrir'}<Icon name="arrow" size={14} /></Button></Card>
+      return <Card as="article" className="course-lesson-row" key={lesson.id}><span className={`lesson-number ${done ? 'is-done' : ''}`}>{done ? <Icon name="check" size={14} /> : String(index + 1).padStart(2, '0')}</span><div className="course-lesson-copy"><h3>{lesson.title}</h3><p>{lesson.objectives[0] ?? lesson.description}</p></div><Button size="sm" onClick={() => navigate(`/lessons/${lesson.id}`)}>{done ? 'Revoir' : 'Ouvrir'}<Icon name="arrow" size={14} /></Button></Card>
     })}</div>
   </div>
 }
