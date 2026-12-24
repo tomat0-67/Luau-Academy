@@ -1,52 +1,92 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { parseRoute } from './router'
 
-describe('App', () => {
-  beforeEach(() => window.localStorage.clear())
-
-  it('shows the first lesson of the Luau tutorial', () => {
-    render(<App />)
-    expect(screen.getByRole('heading', { name: /du premier script/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Préparer son environnement' })).toBeInTheDocument()
-    expect(screen.getByRole('navigation', { name: 'Leçons du tutoriel' })).toBeInTheDocument()
-    expect(screen.getByText('12 leçons · environ 150 minutes')).toBeInTheDocument()
+describe('navigation de l’application', () => {
+  beforeEach(() => {
+    window.localStorage.clear()
+    window.history.replaceState(null, '', '/')
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
   })
 
-  it('navigates lessons, reveals practice solutions, and stores completion locally', () => {
+  function navigateFromSidebar(label: string) {
+    fireEvent.click(within(screen.getByRole('navigation', { name: 'Sections' })).getByRole('button', { name: label }))
+  }
+
+  it('affiche le dashboard et distingue les données de démonstration', async () => {
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: 'Afficher une proposition' }))
-    expect(screen.getByText(/Remplace Alex par ton prénom/)).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Bonjour, apprenant.' })).toBeInTheDocument()
+    expect(screen.getByLabelText('À propos des données de démonstration')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Prochaine leçon recommandée' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir la leçon' }))
+    expect(await screen.findByRole('heading', { name: 'Préparer son environnement' })).toBeInTheDocument()
+    expect(window.location.pathname).toBe('/lessons/preparer-studio')
+  })
+
+  it('parcourt le catalogue, le cours et les leçons et conserve la progression', async () => {
+    render(<App />)
+    navigateFromSidebar('Cours')
+    expect(await screen.findByRole('heading', { name: 'Catalogue des cours' })).toBeInTheDocument()
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Rechercher un cours' }), { target: { value: 'absent' } })
+    expect(screen.getByRole('heading', { name: 'Aucun cours trouvé' })).toBeInTheDocument()
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Rechercher un cours' }), { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Voir le cours' }))
+    expect(await screen.findByRole('heading', { name: 'Leçons' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Commencer' }))
+    expect(await screen.findByRole('heading', { name: 'Préparer son environnement' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Suivant' }))
-    expect(screen.getByRole('heading', { name: 'Variables et valeurs' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Variables et valeurs' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Marquer comme terminée' }))
     expect(JSON.parse(window.localStorage.getItem('luau-academy.completed.luau-fondamentaux') ?? '[]')).toContain('variables-et-valeurs')
+    navigateFromSidebar('Succès')
+    expect(await screen.findByRole('heading', { name: 'Première leçon' })).toBeInTheDocument()
   })
 
-  it('filters the lesson list with the labelled search field', () => {
+  it('ouvre les exercices et leur correction', async () => {
     render(<App />)
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Rechercher une leçon' }), { target: { value: 'variables' } })
-    const lessonNavigation = screen.getByRole('navigation', { name: 'Leçons du tutoriel' })
-    expect(within(lessonNavigation).getByRole('button', { name: /Variables et valeurs/ })).toBeInTheDocument()
-    expect(within(lessonNavigation).queryByRole('button', { name: /Préparer son environnement/ })).not.toBeInTheDocument()
+    navigateFromSidebar('Exercices')
+    expect(await screen.findByRole('heading', { name: 'Exercices' })).toBeInTheDocument()
+    fireEvent.click(screen.getAllByRole('button', { name: 'Ouvrir' })[0])
+    fireEvent.click(await screen.findByRole('button', { name: 'Afficher une proposition' }))
+    expect(screen.getByText(/Remplace Alex par ton prénom/)).toBeInTheDocument()
   })
 
-  it('opens the dashboard and returns to the available learning path', () => {
+  it('enregistre le profil et ouvre les paramètres', async () => {
     render(<App />)
-    fireEvent.click(within(screen.getByRole('navigation', { name: 'Sections' })).getByRole('button', { name: 'Dashboard' }))
-    expect(screen.getByRole('heading', { name: 'Ton parcours' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir le parcours' }))
-    expect(screen.getByRole('heading', { name: 'Préparer son environnement' })).toBeInTheDocument()
-  })
-
-  it('saves the selected theme and exposes unavailable sections as non-interactive', () => {
-    render(<App />)
-    expect(within(screen.getByRole('navigation', { name: 'Sections' })).getByText('Playground').closest('[aria-disabled="true"]')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Playground' })).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir les paramètres' }))
+    navigateFromSidebar('Profil')
+    fireEvent.change(await screen.findByRole('textbox', { name: 'Ton nom' }), { target: { value: 'Alex' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+    navigateFromSidebar('Dashboard')
+    expect(await screen.findByRole('heading', { name: 'Bonjour, Alex.' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Paramètres' }))
+    expect(await screen.findByRole('heading', { name: 'Paramètres' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('radio', { name: 'Clair' }))
     expect(document.documentElement.dataset.theme).toBe('light')
-    expect(window.localStorage.getItem('luau-academy.theme')).toBe('light')
-    expect(screen.getByRole('status')).toHaveTextContent('Thème clair activé')
+  })
+
+  it('ouvre les pages de pratique et gère une adresse inconnue', async () => {
+    render(<App />)
+    navigateFromSidebar('Projets')
+    expect(await screen.findByRole('heading', { name: 'Projet final : une plaque piège' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir le projet' }))
+    expect(await screen.findByRole('heading', { name: 'Projet final : une plaque piège' })).toBeInTheDocument()
+    navigateFromSidebar('Playground')
+    expect(await screen.findByRole('heading', { name: 'Playground Luau' })).toBeInTheDocument()
+    window.history.pushState(null, '', '/inconnue')
+    fireEvent.popState(window)
+    expect(await screen.findByRole('heading', { name: 'Page introuvable' })).toBeInTheDocument()
+    expect(parseRoute('/lessons/%')).toEqual({ page: 'lesson', lessonId: '' })
+  })
+
+  it('reprend la dernière leçon ouverte et suit l’historique', async () => {
+    window.history.replaceState(null, '', '/lessons/variables-et-valeurs')
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Variables et valeurs' })).toBeInTheDocument()
+    navigateFromSidebar('Dashboard')
+    expect(await screen.findByText('Variables et valeurs')).toBeInTheDocument()
+    window.history.replaceState(null, '', '/lessons/variables-et-valeurs')
+    fireEvent.popState(window)
+    expect(await screen.findByRole('heading', { name: 'Variables et valeurs' })).toBeInTheDocument()
   })
 })

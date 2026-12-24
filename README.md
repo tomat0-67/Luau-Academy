@@ -204,7 +204,7 @@ npm run ios:dev
 - Copier `.env.example` vers `.env` pour les variables locales de développement. Ne pas ajouter de secrets dans les variables `VITE_*` : elles sont intégrées au frontend.
 - `src/` contient l’interface et les modules applicatifs; `src-tauri/` le backend Rust; `content/` les contenus pédagogiques; `runtime/luau/` est réservé au vrai runtime Luau.
 - SQLite est préparé par le plugin Rust, mais aucun schéma ni service de stockage applicatif n’est encore livré.
-- CodeMirror 6 est installé, mais n’est pas encore intégré à un écran d’édition.
+- Le Playground utilise CodeMirror 6 pour éditer et enregistrer un brouillon local. L’exécution Luau reste à intégrer.
 - Aucun faux interpréteur Luau n’est utilisé. L’exécution réelle du code apprenant reste à implémenter.
 
 Voir [ARCHITECTURE.md](ARCHITECTURE.md) et [ROADMAP.md](ROADMAP.md) pour les limites actuelles et les phases prévues.
@@ -212,3 +212,9 @@ Voir [ARCHITECTURE.md](ARCHITECTURE.md) et [ROADMAP.md](ROADMAP.md) pour les lim
 ## Compatibilité vérifiée
 
 Le build frontend, les tests Vitest et Playwright, `cargo check` et la compilation de l’exécutable Tauri Linux ont été exécutés avec succès sur Arch Linux. Windows, Android, macOS et iOS demandent leurs outils natifs et leurs propres vérifications avant de pouvoir être annoncés comme pris en charge.
+
+## Navigation et dashboard
+
+Le dashboard affiche la progression des leçons enregistrée sur cet appareil. Les XP, le niveau, la série et le temps sont des données de démonstration clairement indiquées. Le catalogue, les leçons, les exercices, les projets, les succès, le profil et les paramètres sont accessibles depuis la navigation.
+
+Les adresses des pages et les limites du Playground sont décrites dans [docs/navigation.md](docs/navigation.md).

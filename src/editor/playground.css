@@ -1,0 +1,10 @@
+.playground-panel { padding: 18px; }
+.playground-editor { overflow: hidden; margin-top: 15px; border: 1px solid var(--border); border-radius: 10px; }
+.playground-editor .cm-editor { min-height: 280px; background: var(--surface-inset); color: var(--text); }
+.playground-editor .cm-editor.cm-focused { outline: 2px solid var(--violet); outline-offset: -2px; }
+.playground-editor .cm-content { padding: 12px 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+.playground-editor .cm-gutters { border-color: var(--border); background: var(--surface); color: var(--text-muted); }
+.playground-editor .cm-activeLine, .playground-editor .cm-activeLineGutter { background: var(--violet-soft); }
+.playground-editor .cm-cursor { border-left-color: var(--text); }
+.playground-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.playground-panel > [role="status"] { margin: 10px 0 0; color: var(--text-secondary); font-size: 12px; }

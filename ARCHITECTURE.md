@@ -45,5 +45,10 @@ Linux and Windows desktop builds use Tauri's desktop targets. Android project ge
 - `src/components/ui.tsx` contains shared accessible primitives: buttons, cards, badges, progress bars, labelled fields, tooltips, tabs, dropdowns, dialogs, toasts, icons, and code blocks.
 - `src/styles/index.css` owns semantic visual tokens (surface, text, border, accent, and shadow colors) and responsive desktop/mobile layouts.
 - Dark and light themes are implemented and persisted in local storage. Reduced motion can also be enabled in settings; the operating system's reduced-motion preference is respected by default styles.
-- Navigation entries are actionable only when a corresponding screen exists. Unimplemented destinations are labelled “À venir” and rendered as non-interactive items.
-- The mobile navigation prioritizes the dashboard, learning path, and other destinations; secondary destinations are grouped under “Plus”.
+- Desktop and mobile navigation open routed pages. Secondary mobile destinations are grouped under “Plus”.
+
+## Routing and dashboard
+
+`src/app/router.ts` maps browser history paths to typed routes. Pages load on demand under a suspense fallback and a route error boundary. `src/pages` contains the dashboard, catalog, course and lesson views, exercises, projects, achievements, profile, settings, and the playground.
+
+Lesson completion, the last opened lesson, and the local profile use browser storage. Dashboard XP, level, streak, and time are explicitly labelled demonstration values. The playground uses CodeMirror to edit and save a local draft; Luau execution remains unimplemented. See [navigation details](docs/navigation.md).
