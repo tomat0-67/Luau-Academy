@@ -5,7 +5,7 @@
 - **Frontend:** React + strict TypeScript, built by Vite and styled with Tailwind CSS 4.
 - **Desktop/mobile shell:** Tauri 2. Rust owns native entry and plugin registration; React is the UI layer.
 - **Persistence preparation:** `tauri-plugin-sql` is compiled with SQLite support. No schema or application repository exists yet.
-- **Editor preparation:** CodeMirror 6 dependency is present. The editor package is not wired into a screen yet.
+- **Editor:** CodeMirror 6 powers the Playground with Luau syntax, completions, search and diagnostics.
 - **Tests:** Vitest + jsdom for UI units and Playwright for browser end-to-end checks.
 - **Content:** lessons and exercises are kept in `content/`; UI domains live in their own `src/` modules.
 - **Runtime:** programming exercises use the native Luau VM through mlua in `src-tauri/src/luau_exercises.rs`.
@@ -33,7 +33,7 @@ Keep presentation components independent of platform APIs. Put native storage, f
 - `src-tauri/src`: Rust application and native services
 - `src-tauri/capabilities`: least-privilege Tauri permissions
 - `content`: versioned educational content
-- `runtime/luau`: real Luau runtime integration
+- `src/runtime`: Playground execution adapters, workspace storage, and the Roblox teaching simulation
 - `tests`: cross-layer tests, currently Playwright E2E
 
 ## Platform notes
@@ -51,7 +51,7 @@ Linux and Windows desktop builds use Tauri's desktop targets. Android project ge
 
 `src/app/router.ts` maps browser history paths to typed routes. Pages load on demand under a suspense fallback and a route error boundary. `src/pages` contains the dashboard, catalog, course and lesson views, exercises, projects, achievements, profile, settings, and the playground.
 
-Lesson completion, the last opened lesson, and the local profile use browser storage. Dashboard XP, level, streak, and time are explicitly labelled demonstration values. The playground uses CodeMirror to edit and save a local draft; Luau execution remains unimplemented. See [navigation details](docs/navigation.md).
+Lesson completion, the last opened lesson, and the local profile use browser storage. Dashboard XP, level, streak, and time are explicitly labelled demonstration values. The playground uses CodeMirror and local file storage. Tauri executes through mlua and the browser uses luau-web in a Worker. See [the playground guide](docs/playground.md). See [navigation details](docs/navigation.md).
 
 ## Exercise engine
 

@@ -202,10 +202,10 @@ npm run ios:dev
 ## Configuration et architecture
 
 - Copier `.env.example` vers `.env` pour les variables locales de développement. Ne pas ajouter de secrets dans les variables `VITE_*` : elles sont intégrées au frontend.
-- `src/` contient l’interface et les modules applicatifs; `src-tauri/` le backend Rust; `content/` les contenus pédagogiques; `runtime/luau/` est réservé au vrai runtime Luau.
+- `src/` contient l’interface et les modules applicatifs; `src-tauri/` le backend Rust; `content/` les contenus pédagogiques; le runtime natif est intégré dans `src-tauri/src/` et le Playground dans `src/runtime/`.
 - SQLite est préparé par le plugin Rust, mais aucun schéma ni service de stockage applicatif n’est encore livré.
-- Le Playground utilise CodeMirror 6 pour éditer et enregistrer un brouillon local. L’exécution Luau reste à intégrer.
-- Les exercices de programmation utilisent une VM Luau native. Le Playground reste un éditeur de brouillon.
+- Le Playground utilise CodeMirror 6 pour éditer plusieurs fichiers et exécute le fichier actif avec Luau. Voir le [guide du Playground](docs/playground.md).
+- Les exercices et le Playground utilisent une VM Luau native dans Tauri. Le navigateur utilise WebAssembly dans un Worker pour le Playground.
 
 Voir [ARCHITECTURE.md](ARCHITECTURE.md) et [ROADMAP.md](ROADMAP.md) pour les limites actuelles et les phases prévues.
 

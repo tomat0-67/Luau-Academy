@@ -19,4 +19,4 @@ Les leçons terminées, la dernière leçon ouverte et le nom affiché sont enre
 
 Le niveau, les XP, la série et le temps du dashboard proviennent de `src/progression/demoDashboard.ts`. Ces valeurs sont des exemples et ne sont pas calculées à partir de l’activité. Les cartes correspondantes portent la mention « DÉMO ».
 
-Le Playground permet de modifier et d’enregistrer un brouillon. Il ne dispose pas encore du runtime Luau. Les scripts Roblox du projet final sont à tester dans Roblox Studio.
+Le Playground permet de modifier, enregistrer et exécuter des fichiers Luau. Voir le [guide du Playground](playground.md). Les scripts Roblox du projet final sont à tester dans Roblox Studio.
