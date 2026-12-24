@@ -43,13 +43,18 @@ describe('navigation de l’application', () => {
     expect(await screen.findByRole('heading', { name: 'Première leçon' })).toBeInTheDocument()
   })
 
-  it('ouvre les exercices et leur correction', async () => {
+  it('valide un exercice, affiche les indices et conserve les XP', async () => {
     render(<App />)
     navigateFromSidebar('Exercices')
     expect(await screen.findByRole('heading', { name: 'Exercices' })).toBeInTheDocument()
     fireEvent.click(screen.getAllByRole('button', { name: 'Ouvrir' })[0])
-    fireEvent.click(await screen.findByRole('button', { name: 'Afficher une proposition' }))
-    expect(screen.getByText(/Remplace Alex par ton prénom/)).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Une variable locale' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Indice suivant' }))
+    expect(screen.getByText('Cherche le mot qui indique une portée locale.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('radio', { name: 'local score = 10' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Vérifier la réponse' }))
+    expect(await screen.findByText('Réponse correcte')).toBeInTheDocument()
+    expect(screen.getByText(/Tentative enregistrée · \+10 XP/)).toBeInTheDocument()
   })
 
   it('enregistre le profil et ouvre les paramètres', async () => {
