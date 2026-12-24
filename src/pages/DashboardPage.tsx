@@ -2,6 +2,7 @@ import { Badge, Button, Card, Icon, ProgressBar } from '../components/ui'
 import { tutorialCourse } from '../learning/course'
 import { getCourseAchievements, readLastLessonId, getNextLessonId, readCompletedLessonIds } from '../learning/progress'
 import { dashboardDemo } from '../progression/demoDashboard'
+import { getEarnedExerciseXp } from '../exercises/history'
 import { PageHeader } from './PageParts'
 
 function formatLearningTime(minutes: number) {
@@ -23,7 +24,8 @@ export function DashboardPage({ displayName, navigate }: { displayName: string; 
   return <div className="content-page dashboard-full">
     <PageHeader eyebrow="ESPACE PERSONNEL" title={`Bonjour, ${displayName}.`} description="Voici où tu en es dans ton apprentissage." aside={<Badge tone="neutral">Progression locale</Badge>} />
 
-    <aside className="demo-notice" aria-label="À propos des données de démonstration"><span className="demo-tag">DÉMO</span><p>Le niveau, les XP, la série et le temps affichés ci-dessous sont des exemples. Ils ne sont pas encore enregistrés comme progression réelle.</p></aside>
+    <aside className="demo-notice" aria-label="À propos des données de démonstration"><span className="demo-tag">DÉMO</span><p>Le niveau, les XP, la série et le temps affichés ci-dessous sont des exemples. Les XP des exercices validés sont enregistrés séparément.</p></aside>
+    <div className="earned-xp-line"><span>XP gagnés aux exercices</span><strong>{getEarnedExerciseXp()} XP</strong><Button variant="ghost" size="sm" onClick={() => navigate('/exercises')}>Voir les exercices<Icon name="arrow" size={14} /></Button></div>
 
     <section className="dashboard-stat-grid" aria-label="Indicateurs de démonstration">
       <Card className="dashboard-stat"><div className="dashboard-stat-top"><span className="stat-icon violet-icon"><Icon name="spark" size={17} /></span><Badge tone="neutral">DÉMO</Badge></div><span className="stat-label">Niveau actuel</span><strong className="stat-value">{dashboardDemo.level}</strong><span className="stat-caption">{dashboardDemo.levelName}</span></Card>
