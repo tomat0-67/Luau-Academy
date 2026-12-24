@@ -5,12 +5,14 @@ import { useAppRouter, type AppRoute } from './router'
 import { RouteErrorBoundary } from './RouteErrorBoundary'
 import { LoadingState, NotFoundPage, RouteErrorPage } from '../pages/AppStates'
 import { SettingsPanel } from '../pages/SettingsPanel'
+import { exerciseBank } from '../exercises/bank'
 
 const DashboardPage = lazy(() => import('../pages/DashboardPage').then((module) => ({ default: module.DashboardPage })))
 const CatalogPage = lazy(() => import('../pages/CatalogPage').then((module) => ({ default: module.CatalogPage })))
 const CoursePage = lazy(() => import('../pages/CoursePage').then((module) => ({ default: module.CoursePage })))
 const LessonPage = lazy(() => import('../pages/LessonPage').then((module) => ({ default: module.LessonPage })))
-const ExercisesPage = lazy(() => import('../pages/ExercisesPage').then((module) => ({ default: module.ExercisesPage })))
+const ExercisesPage = lazy(() => import('../pages/ExerciseEnginePages').then((module) => ({ default: module.ExerciseBankPage })))
+const ExerciseEnginePage = lazy(() => import('../pages/ExerciseEnginePages').then((module) => ({ default: module.ExerciseEnginePage })))
 const ExerciseDetailPage = lazy(() => import('../pages/ExercisesPage').then((module) => ({ default: module.ExerciseDetailPage })))
 const PlaygroundPage = lazy(() => import('../pages/PlaceholderPages').then((module) => ({ default: module.PlaygroundPage })))
 const ProjectsPage = lazy(() => import('../pages/PlaceholderPages').then((module) => ({ default: module.ProjectsPage })))
@@ -53,7 +55,9 @@ function RouteView({ route, navigate, displayName, onDisplayNameChange, theme, o
     case 'course': return <CoursePage courseId={route.courseId} navigate={navigate} />
     case 'lesson': return <LessonPage lessonId={route.lessonId} navigate={navigate} />
     case 'exercises': return <ExercisesPage navigate={navigate} />
-    case 'exercise': return <ExerciseDetailPage lessonId={route.lessonId} navigate={navigate} />
+    case 'exercise': return exerciseBank.some((exercise) => exercise.id === route.lessonId)
+      ? <ExerciseEnginePage exerciseId={route.lessonId} navigate={navigate} />
+      : <ExerciseDetailPage lessonId={route.lessonId} navigate={navigate} />
     case 'playground': return <PlaygroundPage />
     case 'projects': return <ProjectsPage navigate={navigate} />
     case 'achievements': return <AchievementsPage />
