@@ -20,6 +20,7 @@
     "ios:dev": "tauri ios dev",
     "ios:build": "tauri ios build",
     "test": "vitest run",
+    "test:luau": "node --experimental-strip-types runtime/luau/tests/runtime.test.mjs",
     "test:watch": "vitest",
     "test:e2e": "playwright test"
   },
