@@ -4,7 +4,7 @@
 
 - **Frontend:** React + strict TypeScript, built by Vite and styled with Tailwind CSS 4.
 - **Desktop/mobile shell:** Tauri 2. Rust owns native entry and plugin registration; React is the UI layer.
-- **Persistence preparation:** `tauri-plugin-sql` is compiled with SQLite support. No schema or application repository exists yet.
+- **Persistence:** Rust SQLx and SQLite provide native persistence. The browser development build uses IndexedDB.
 - **Editor:** CodeMirror 6 powers the Playground with Luau syntax, completions, search and diagnostics.
 - **Tests:** Vitest + jsdom for UI units and Playwright for browser end-to-end checks.
 - **Content:** lessons and exercises are kept in `content/`; UI domains live in their own `src/` modules.
@@ -44,15 +44,17 @@ Linux and Windows desktop builds use Tauri's desktop targets. Android project ge
 
 - `src/components/ui.tsx` contains shared accessible primitives: buttons, cards, badges, progress bars, labelled fields, tooltips, tabs, dropdowns, dialogs, toasts, icons, and code blocks.
 - `src/styles/index.css` owns semantic visual tokens (surface, text, border, accent, and shadow colors) and responsive desktop/mobile layouts.
-- Dark and light themes are implemented and persisted in local storage. Reduced motion can also be enabled in settings; the operating system's reduced-motion preference is respected by default styles.
+- Dark and light themes are implemented and persisted through the storage adapter. Reduced motion can also be enabled in settings; the operating system's reduced-motion preference is respected by default styles.
 - Desktop and mobile navigation open routed pages. Secondary mobile destinations are grouped under “Plus”.
 
 ## Routing and dashboard
 
 `src/app/router.ts` maps browser history paths to typed routes. Pages load on demand under a suspense fallback and a route error boundary. `src/pages` contains the dashboard, catalog, course and lesson views, exercises, projects, achievements, profile, settings, and the playground.
 
-Lesson completion, the last opened lesson, and the local profile use browser storage. The progression store derives XP, levels, achievements and streaks from validated activities and foreground learning time. See [progression](docs/progression.md). The playground uses CodeMirror and local file storage. Tauri executes through mlua and the browser uses luau-web in a Worker. See [the playground guide](docs/playground.md). See [navigation details](docs/navigation.md).
+Lesson completion, the last opened lesson, and the local profile use the storage adapter. The progression store derives XP, levels, achievements and streaks from validated activities and foreground learning time. See [progression](docs/progression.md). The playground uses CodeMirror and the same local storage adapter. Tauri executes through mlua and the browser uses luau-web in a Worker. See [the playground guide](docs/playground.md). See [navigation details](docs/navigation.md).
 
 ## Exercise engine
 
 `src/exercises` contains the exercise model, sample bank, validation and local result history. Programming validation accepts a `LuauTestRunner` adapter. The Tauri command in `src-tauri/src/luau_exercises.rs` runs each case in a fresh native Luau VM through mlua. It runs in the application process. See [the engine guide](docs/exercise-engine.md).
+
+See [storage and backups](docs/storage.md) for migrations, recovery and platform limitations.
