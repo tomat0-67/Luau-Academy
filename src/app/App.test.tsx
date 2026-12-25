@@ -81,7 +81,8 @@ describe('navigation de l’application', () => {
     render(<App />)
     navigateFromSidebar('Projets')
     expect(await screen.findByRole('heading', { name: 'Logique de checkpoints' })).toBeInTheDocument()
-    fireEvent.click(screen.getAllByRole('button', { name: 'Ouvrir le projet' })[0])
+    const card = screen.getByRole('heading', { name: 'Logique de checkpoints' }).closest('article')!
+    fireEvent.click(within(card).getByRole('button', { name: 'Ouvrir le projet' }))
     expect(await screen.findByRole('heading', { name: 'Logique de checkpoints' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Tester le projet' })).toBeInTheDocument()
     navigateFromSidebar('Playground')
