@@ -26,7 +26,8 @@ This roadmap records work not yet delivered; entries are not implemented feature
 - [ ] Evaluate process-level isolation and configurable memory limits for the Luau runtime
 - [x] Local database schema, migrations, offline progress storage, and backups
 - [x] Local progression, achievements, statistics and tested logic mini-projects
-- [ ] Responsive mobile interaction review and platform-specific QA
+- [x] Responsive navigation and keyboard layout tests in browser emulation
+- [ ] Native mobile interaction review and platform-specific QA
 
 ## Exercise engine
 
