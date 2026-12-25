@@ -33,3 +33,5 @@ This roadmap records work not yet delivered; entries are not implemented feature
 - [x] Eight exercise types, hints, feedback, local attempts and one-time XP awards
 - [x] Programming test contract and unavailable state
 - [x] Integrate and verify a native Luau runtime for programming tests
+
+- [x] Catalogue de 16 projets Roblox guidés avec validation Luau et suivi local.
