@@ -21,7 +21,14 @@
     "ios:build": "tauri ios build",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "prepare:icons": "node scripts/prepare-icons.mjs",
+    "mobile:prepare": "node scripts/mobile-prepare.mjs",
+    "platform:check": "node scripts/check-platform.mjs",
+    "build:appimage": "tauri build --bundles appimage",
+    "build:windows": "tauri build --bundles msi,nsis",
+    "build:android:apk": "tauri android build --apk",
+    "build:android:aab": "tauri android build --aab"
   },
   "dependencies": {
     "@codemirror/autocomplete": "6.20.4",

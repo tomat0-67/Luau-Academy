@@ -1,0 +1,33 @@
+# Maintainer: Luau Academy contributors
+pkgname=luau-academy-git
+pkgver=r1.unknown
+pkgrel=1
+pkgdesc='Plateforme locale pour apprendre Luau'
+arch=('x86_64')
+url='https://github.com/tomat0-67/Luau-Academy'
+license=('custom')
+depends=('webkit2gtk-4.1' 'gtk3' 'librsvg')
+makedepends=('git' 'rust' 'nodejs' 'npm' 'base-devel' 'pkgconf' 'openssl' 'cmake')
+provides=('luau-academy')
+conflicts=('luau-academy')
+source=('luau-academy::git+https://github.com/tomat0-67/Luau-Academy.git')
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "${srcdir}/luau-academy"
+  printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd "${srcdir}/luau-academy"
+  export CARGO_TARGET_DIR="${srcdir}/luau-academy/src-tauri/target"
+  npm ci
+  npm run tauri -- build --no-bundle
+}
+
+package() {
+  cd "${srcdir}/luau-academy"
+  install -Dm755 src-tauri/target/release/luau-academy "${pkgdir}/usr/bin/luau-academy"
+  install -Dm644 packaging/arch/luau-academy.desktop "${pkgdir}/usr/share/applications/luau-academy.desktop"
+  install -Dm644 src-tauri/generated-icons/icon.png "${pkgdir}/usr/share/icons/hicolor/512x512/apps/luau-academy.png"
+}

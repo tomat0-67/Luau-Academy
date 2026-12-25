@@ -58,3 +58,5 @@ Lesson completion, the last opened lesson, and the local profile use the storage
 `src/exercises` contains the exercise model, sample bank, validation and local result history. Programming validation accepts a `LuauTestRunner` adapter. The Tauri command in `src-tauri/src/luau_exercises.rs` runs each case in a fresh native Luau VM through mlua. It runs in the application process. See [the engine guide](docs/exercise-engine.md).
 
 See [storage and backups](docs/storage.md) for migrations, recovery and platform limitations.
+
+Platform packaging uses shared React components and Tauri platform configuration files. See [platform builds](docs/platforms.md) for native prerequisites and validation status.

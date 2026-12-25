@@ -1,3 +1,4 @@
+import { useViewport } from './useViewport'
 import { StorageBanner } from '../storage/StorageBanner'
 import { localStore } from '../storage/local'
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
@@ -74,6 +75,7 @@ function RouteView({ route, navigate, displayName, onDisplayNameChange, theme, o
 }
 
 export default function App() {
+  useViewport()
   const { route, navigate } = useAppRouter()
   useLearningClock(['lesson', 'exercise', 'playground', 'projects', 'project'].includes(route.page))
   const [settingsOpen, setSettingsOpen] = useState(false)
