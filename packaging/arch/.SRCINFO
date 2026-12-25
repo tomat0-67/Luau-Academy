@@ -1,0 +1,24 @@
+pkgbase = luau-academy-git
+	pkgdesc = Plateforme locale pour apprendre Luau
+	pkgver = r1.unknown
+	pkgrel = 1
+	url = https://github.com/tomat0-67/Luau-Academy
+	arch = x86_64
+	license = custom
+	makedepends = git
+	makedepends = rust
+	makedepends = nodejs
+	makedepends = npm
+	makedepends = base-devel
+	makedepends = pkgconf
+	makedepends = openssl
+	makedepends = cmake
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = librsvg
+	provides = luau-academy
+	conflicts = luau-academy
+	source = luau-academy::git+https://github.com/tomat0-67/Luau-Academy.git
+	sha256sums = SKIP
+
+pkgname = luau-academy-git
