@@ -95,12 +95,14 @@ printf '\nInstalling JavaScript dependencies...\n'
 npm ci
 
 printf '\nGenerating app icons...\n'
-npm run tauri -- icon src-tauri/icons/icon.svg
+npm run prepare:icons
 
 printf '\nBuilding the native Linux app...\n'
 npm run tauri -- build --no-bundle
 
-release_binary="$ROOT_DIR/src-tauri/target/release/luau-academy"
+target_dir="${CARGO_TARGET_DIR:-$ROOT_DIR/src-tauri/target}"
+[[ "$target_dir" = /* ]] || target_dir="$ROOT_DIR/$target_dir"
+release_binary="$target_dir/release/luau-academy"
 if [[ ! -x "$release_binary" ]]; then
   printf 'Build completed without the expected executable: %s\n' "$release_binary" >&2
   exit 1
@@ -120,7 +122,7 @@ Comment=Learn Luau for Roblox
 Exec="${APP_DIR}/${APP_ID}"
 Icon=${APP_ID}
 Terminal=false
-Categories=Education;Development;
+Categories=Education;
 StartupNotify=true
 EOF
 chmod 644 "$DESKTOP_FILE"
