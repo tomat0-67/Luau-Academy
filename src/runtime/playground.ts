@@ -23,7 +23,7 @@ function startNative(source: string): ProgramHandle {
 }
 
 function startWorker(source: string): ProgramHandle {
-  const worker = new Worker(new URL('./playground.worker.ts', import.meta.url), { type: 'module' })
+  const worker = new Worker(new URL('./official-playground.worker.ts', import.meta.url), { type: 'module' })
   let finish: (result: ProgramResult) => void = () => {}
   let timer: ReturnType<typeof setTimeout>
   const started = performance.now()
