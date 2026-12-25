@@ -1,0 +1,904 @@
+[
+  {
+    "id": "roblox-premier-script",
+    "title": "Premier script Roblox",
+    "description": "Afficher un message à l’arrivée d’un joueur.",
+    "difficulty": "beginner",
+    "minutes": 20,
+    "prerequisites": [
+      "Aucun prérequis"
+    ],
+    "objectives": [
+      "Afficher un message à l’arrivée d’un joueur.",
+      "Relier une fonction à un événement."
+    ],
+    "setup": "Dans ServerScriptService, ajoute un ModuleScript nommé ProjectLogic et un Script. Colle la fonction validée dans le module, puis le script de liaison ci-dessous dans le Script.",
+    "explanation": "Une fonction reçoit le nom et renvoie un texte. PlayerAdded fournit le joueur lorsque celui-ci rejoint la partie.",
+    "task": "Crée greet(name), qui renvoie « Bonjour, » suivi d’une espace et du nom.",
+    "entryPoint": "greet",
+    "xp": 100,
+    "starterCode": "local function greet(name)\n    -- Écris ta logique ici\nend\nreturn greet",
+    "solution": "local function greet(name)\n    return \"Bonjour, \" .. name\nend\nreturn greet",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Alex",
+        "args": [
+          "Alex"
+        ],
+        "expected": "Bonjour, Alex"
+      },
+      {
+        "id": "case-2",
+        "label": "Nom court",
+        "args": [
+          "L"
+        ],
+        "expected": "Bonjour, L"
+      },
+      {
+        "id": "case-3",
+        "label": "Nom vide",
+        "args": [
+          ""
+        ],
+        "expected": "Bonjour, "
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal Players = game:GetService(\"Players\")\nlocal function onJoin(player)\n    print(rule(player.Name))\nend\nPlayers.PlayerAdded:Connect(onJoin)\nfor _, player in Players:GetPlayers() do onJoin(player) end",
+    "extraCode": "",
+    "verification": "Lance Play dans Studio et vérifie le message dans Output. Modifie le texte puis relance pour observer la différence.",
+    "reflectionQuestion": "Que se passe-t-il si le nom est une chaîne vide ?",
+    "reflectionAnswer": "La concaténation produit « Bonjour, » suivi d’une espace."
+  },
+  {
+    "id": "roblox-porte",
+    "title": "Porte interactive",
+    "description": "Basculer l’état d’une porte avec une interaction.",
+    "difficulty": "beginner",
+    "minutes": 25,
+    "prerequisites": [
+      "Variables et booléens"
+    ],
+    "objectives": [
+      "Basculer l’état d’une porte avec une interaction.",
+      "Observer un événement ProximityPrompt."
+    ],
+    "setup": "Crée dans Workspace une Part ancrée nommée Door avec un ProximityPrompt enfant. Dans ServerScriptService, crée ProjectLogic et un Script de liaison.",
+    "explanation": "La fonction inverse un booléen. Le script applique ensuite cet état à la transparence et aux collisions de la porte.",
+    "task": "Crée toggleDoor(isOpen), qui renvoie l’état opposé.",
+    "entryPoint": "toggleDoor",
+    "xp": 100,
+    "starterCode": "local function toggleDoor(isOpen)\n    -- Écris ta logique ici\nend\nreturn toggleDoor",
+    "solution": "local function toggleDoor(isOpen)\n    return not isOpen\nend\nreturn toggleDoor",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Ouverture",
+        "args": [
+          false
+        ],
+        "expected": true
+      },
+      {
+        "id": "case-2",
+        "label": "Fermeture",
+        "args": [
+          true
+        ],
+        "expected": false
+      },
+      {
+        "id": "case-3",
+        "label": "Deux états possibles",
+        "args": [
+          false
+        ],
+        "expected": true
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal door = workspace:WaitForChild(\"Door\")\nlocal prompt = door:WaitForChild(\"ProximityPrompt\")\nlocal isOpen = false\nprompt.Triggered:Connect(function()\n    isOpen = rule(isOpen)\n    door.CanCollide = not isOpen\n    door.Transparency = if isOpen then 0.7 else 0\nend)",
+    "extraCode": "",
+    "verification": "Approche la porte en mode Play, active le prompt deux fois et observe les deux états.",
+    "reflectionQuestion": "Pourquoi modifier CanCollide en même temps que Transparency ?",
+    "reflectionAnswer": "La transparence seule ne permet pas de traverser la porte."
+  },
+  {
+    "id": "roblox-points",
+    "title": "Système de points",
+    "description": "Calculer un total de points.",
+    "difficulty": "beginner",
+    "minutes": 25,
+    "prerequisites": [
+      "Addition et fonctions"
+    ],
+    "objectives": [
+      "Calculer un total de points.",
+      "Afficher le total dans Output."
+    ],
+    "setup": "Crée ProjectLogic et un Script dans ServerScriptService. Le script de liaison utilise un prompt sur une Part nommée ScorePad dans Workspace.",
+    "explanation": "Le calcul reste dans une fonction indépendante. Le script conserve le total entre deux interactions.",
+    "task": "Crée addPoints(current, amount), qui ajoute un montant positif ou nul. Ignore un montant négatif.",
+    "entryPoint": "addPoints",
+    "xp": 100,
+    "starterCode": "local function addPoints(current, amount)\n    -- Écris ta logique ici\nend\nreturn addPoints",
+    "solution": "local function addPoints(current, amount)\n    return current + math.max(0, amount)\nend\nreturn addPoints",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Ajout",
+        "args": [
+          5,
+          3
+        ],
+        "expected": 8
+      },
+      {
+        "id": "case-2",
+        "label": "Zéro",
+        "args": [
+          5,
+          0
+        ],
+        "expected": 5
+      },
+      {
+        "id": "case-3",
+        "label": "Montant négatif",
+        "args": [
+          5,
+          -2
+        ],
+        "expected": 5
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal points = 0\nlocal prompt = workspace:WaitForChild(\"ScorePad\"):WaitForChild(\"ProximityPrompt\")\nprompt.Triggered:Connect(function()\n    points = rule(points, 5)\n    print(\"Points\", points)\nend)",
+    "extraCode": "",
+    "verification": "Ajoute un ProximityPrompt à ScorePad. Active-le trois fois et compare les totaux affichés.",
+    "reflectionQuestion": "Quel total obtiens-tu après trois ajouts de 5 en partant de 0 ?",
+    "reflectionAnswer": "15, grâce à trois additions successives."
+  },
+  {
+    "id": "roblox-compteur",
+    "title": "Compteur de visites",
+    "description": "Compter des visites avec une remise à zéro.",
+    "difficulty": "beginner",
+    "minutes": 20,
+    "prerequisites": [
+      "Variables et conditions"
+    ],
+    "objectives": [
+      "Compter des visites avec une remise à zéro.",
+      "Distinguer un compteur d’un total de points."
+    ],
+    "setup": "Dans ServerScriptService, crée ProjectLogic et un Script. Ajoute une Part CounterPad et un ProximityPrompt dans Workspace.",
+    "explanation": "Le compteur augmente à chaque activation. Le paramètre reset indique si une remise à zéro est demandée.",
+    "task": "Crée countVisit(count, reset), qui renvoie 0 si reset vaut true, sinon count + 1.",
+    "entryPoint": "countVisit",
+    "xp": 100,
+    "starterCode": "local function countVisit(count, reset)\n    -- Écris ta logique ici\nend\nreturn countVisit",
+    "solution": "local function countVisit(count, reset)\n    if reset then return 0 end\n    return count + 1\nend\nreturn countVisit",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Visite",
+        "args": [
+          2,
+          false
+        ],
+        "expected": 3
+      },
+      {
+        "id": "case-2",
+        "label": "Remise à zéro",
+        "args": [
+          8,
+          true
+        ],
+        "expected": 0
+      },
+      {
+        "id": "case-3",
+        "label": "Départ",
+        "args": [
+          0,
+          false
+        ],
+        "expected": 1
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal count = 0\nlocal prompt = workspace:WaitForChild(\"CounterPad\"):WaitForChild(\"ProximityPrompt\")\nprompt.Triggered:Connect(function()\n    count = rule(count, false)\n    print(\"Visites\", count)\nend)",
+    "extraCode": "",
+    "verification": "Active le prompt plusieurs fois. Essaie ensuite rule(count, true) dans le script pour observer la remise à zéro.",
+    "reflectionQuestion": "Pourquoi le compteur renvoie-t-il 0 lors d’une remise à zéro ?",
+    "reflectionAnswer": "Le booléen sélectionne la branche qui termine la fonction avant l’incrément."
+  },
+  {
+    "id": "roblox-teleportation",
+    "title": "Téléportation pédagogique",
+    "description": "Déplacer un personnage vers un repère de la scène.",
+    "difficulty": "beginner",
+    "minutes": 30,
+    "prerequisites": [
+      "Fonctions et chaînes"
+    ],
+    "objectives": [
+      "Déplacer un personnage vers un repère de la scène.",
+      "Associer un choix à une destination."
+    ],
+    "setup": "Ajoute dans Workspace un TeleportPad avec ProximityPrompt et deux Parts ancrées nommées Lobby et Garden. Crée ProjectLogic et un Script dans ServerScriptService.",
+    "explanation": "La règle choisit le nom du repère. PivotTo déplace le modèle du personnage vers le CFrame de ce repère dans la même scène.",
+    "task": "Crée destination(zone), qui renvoie Garden pour garden et Lobby pour tout autre choix.",
+    "entryPoint": "destination",
+    "xp": 100,
+    "starterCode": "local function destination(zone)\n    -- Écris ta logique ici\nend\nreturn destination",
+    "solution": "local function destination(zone)\n    if zone == \"garden\" then return \"Garden\" end\n    return \"Lobby\"\nend\nreturn destination",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Jardin",
+        "args": [
+          "garden"
+        ],
+        "expected": "Garden"
+      },
+      {
+        "id": "case-2",
+        "label": "Accueil",
+        "args": [
+          "lobby"
+        ],
+        "expected": "Lobby"
+      },
+      {
+        "id": "case-3",
+        "label": "Choix inconnu",
+        "args": [
+          "other"
+        ],
+        "expected": "Lobby"
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal prompt = workspace:WaitForChild(\"TeleportPad\"):WaitForChild(\"ProximityPrompt\")\nprompt.Triggered:Connect(function(player)\n    local character = player.Character\n    local target = workspace:FindFirstChild(rule(\"garden\"))\n    if character and target and target:IsA(\"BasePart\") then\n        character:PivotTo(target.CFrame + Vector3.new(0, 4, 0))\n    end\nend)",
+    "extraCode": "",
+    "verification": "Active le prompt et vérifie le déplacement vers Garden. Remplace garden par lobby pour essayer le second repère.",
+    "reflectionQuestion": "Quelle destination est choisie pour un nom inconnu ?",
+    "reflectionAnswer": "Lobby est la valeur par défaut."
+  },
+  {
+    "id": "roblox-monnaie",
+    "title": "Système de monnaie",
+    "description": "Dépenser une monnaie sans obtenir un solde négatif.",
+    "difficulty": "intermediate",
+    "minutes": 40,
+    "prerequisites": [
+      "Conditions et fonctions"
+    ],
+    "objectives": [
+      "Dépenser une monnaie sans obtenir un solde négatif.",
+      "Séparer calcul et affichage."
+    ],
+    "setup": "Crée ProjectLogic et un Script dans ServerScriptService. Ajoute une Part CoinPad avec ProximityPrompt dans Workspace.",
+    "explanation": "Une dépense est acceptée si son prix est positif ou nul et si le solde suffit. Le résultat est le nouveau solde.",
+    "task": "Crée spend(balance, price), qui renvoie le solde après dépense ou le solde inchangé si elle est impossible.",
+    "entryPoint": "spend",
+    "xp": 150,
+    "starterCode": "local function spend(balance, price)\n    -- Écris ta logique ici\nend\nreturn spend",
+    "solution": "local function spend(balance, price)\n    if price < 0 or price > balance then return balance end\n    return balance - price\nend\nreturn spend",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Achat",
+        "args": [
+          20,
+          7
+        ],
+        "expected": 13
+      },
+      {
+        "id": "case-2",
+        "label": "Solde insuffisant",
+        "args": [
+          3,
+          8
+        ],
+        "expected": 3
+      },
+      {
+        "id": "case-3",
+        "label": "Prix négatif",
+        "args": [
+          10,
+          -2
+        ],
+        "expected": 10
+      },
+      {
+        "id": "case-4",
+        "label": "Gratuit",
+        "args": [
+          4,
+          0
+        ],
+        "expected": 4
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal balance = 20\nworkspace:WaitForChild(\"CoinPad\"):WaitForChild(\"ProximityPrompt\").Triggered:Connect(function()\n    balance = rule(balance, 5)\n    print(\"Solde de démonstration\", balance)\nend)",
+    "extraCode": "",
+    "verification": "Vérifie que le solde reste stable quand il ne suffit plus. Ce prototype partage un solde de démonstration entre les joueurs.",
+    "reflectionQuestion": "Quel solde reste-t-il après une dépense de 7 sur 20 ?",
+    "reflectionAnswer": "13. Si le prix dépasse le solde, le solde reste inchangé."
+  },
+  {
+    "id": "roblox-inventaire",
+    "title": "Inventaire",
+    "description": "Compter les objets d’un inventaire.",
+    "difficulty": "intermediate",
+    "minutes": 40,
+    "prerequisites": [
+      "Tables Luau"
+    ],
+    "objectives": [
+      "Compter les objets d’un inventaire.",
+      "Manipuler une quantité par nom."
+    ],
+    "setup": "Crée ProjectLogic et un Script dans ServerScriptService. Le script de liaison construit un petit inventaire de démonstration.",
+    "explanation": "Une table associe un nom à une quantité. Une entrée absente vaut zéro dans ce modèle.",
+    "task": "Crée itemCount(inventory, item), qui renvoie la quantité associée ou 0 si le nom est absent.",
+    "entryPoint": "itemCount",
+    "xp": 150,
+    "starterCode": "local function itemCount(inventory, item)\n    -- Écris ta logique ici\nend\nreturn itemCount",
+    "solution": "local function itemCount(inventory, item)\n    return inventory[item] or 0\nend\nreturn itemCount",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Objet présent",
+        "args": [
+          {
+            "potion": 2
+          },
+          "potion"
+        ],
+        "expected": 2
+      },
+      {
+        "id": "case-2",
+        "label": "Absent",
+        "args": [
+          {
+            "coin": 4
+          },
+          "map"
+        ],
+        "expected": 0
+      },
+      {
+        "id": "case-3",
+        "label": "Vide",
+        "args": [
+          {},
+          "coin"
+        ],
+        "expected": 0
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal inventory = { coin = 4, map = 1 }\nprint(\"Pièces\", rule(inventory, \"coin\"))\nprint(\"Clés\", rule(inventory, \"key\"))",
+    "extraCode": "",
+    "verification": "Ajoute une entrée à la table et vérifie sa quantité dans Output.",
+    "reflectionQuestion": "Que renvoie la fonction si le nom n’existe pas ?",
+    "reflectionAnswer": "Zéro, car une entrée absente vaut nil et or 0 fournit la valeur par défaut."
+  },
+  {
+    "id": "roblox-boutique",
+    "title": "Boutique",
+    "description": "Associer un produit à son prix.",
+    "difficulty": "intermediate",
+    "minutes": 45,
+    "prerequisites": [
+      "Tables et conditions"
+    ],
+    "objectives": [
+      "Associer un produit à son prix.",
+      "Calculer un achat possible."
+    ],
+    "setup": "Crée ProjectLogic et un Script dans ServerScriptService. Ajoute une Part ShopPad avec ProximityPrompt dans Workspace.",
+    "explanation": "Le catalogue associe les noms aux prix. Le calcul renvoie le solde après achat ou -1 si le produit ne peut pas être acheté.",
+    "task": "Crée buyItem(balance, price), qui renvoie -1 si price est négatif ou supérieur au solde, sinon le reste.",
+    "entryPoint": "buyItem",
+    "xp": 150,
+    "starterCode": "local function buyItem(balance, price)\n    -- Écris ta logique ici\nend\nreturn buyItem",
+    "solution": "local function buyItem(balance, price)\n    if price < 0 or price > balance then return -1 end\n    return balance - price\nend\nreturn buyItem",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Achat",
+        "args": [
+          30,
+          12
+        ],
+        "expected": 18
+      },
+      {
+        "id": "case-2",
+        "label": "Trop cher",
+        "args": [
+          4,
+          12
+        ],
+        "expected": -1
+      },
+      {
+        "id": "case-3",
+        "label": "Prix invalide",
+        "args": [
+          10,
+          -1
+        ],
+        "expected": -1
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal catalog = { map = 12 }\nlocal balance = 30\nworkspace:WaitForChild(\"ShopPad\"):WaitForChild(\"ProximityPrompt\").Triggered:Connect(function()\n    local nextBalance = rule(balance, catalog.map)\n    if nextBalance >= 0 then balance = nextBalance end\n    print(\"Solde\", balance)\nend)",
+    "extraCode": "",
+    "verification": "Active la boutique jusqu’à ce que le solde ne suffise plus. Ajoute un second prix au catalogue.",
+    "reflectionQuestion": "Comment distinguer un achat impossible d’un achat gratuit ?",
+    "reflectionAnswer": "Un achat impossible renvoie -1. Un achat gratuit renvoie le solde initial."
+  },
+  {
+    "id": "roblox-niveaux",
+    "title": "Système de niveaux",
+    "description": "Convertir des points en niveau.",
+    "difficulty": "intermediate",
+    "minutes": 35,
+    "prerequisites": [
+      "Conditions et math.floor"
+    ],
+    "objectives": [
+      "Convertir des points en niveau.",
+      "Tester les seuils de progression."
+    ],
+    "setup": "Crée ProjectLogic et un Script dans ServerScriptService. Le script affiche plusieurs valeurs de progression.",
+    "explanation": "Chaque tranche de 100 points donne un niveau supplémentaire. math.floor garde la tranche entière.",
+    "task": "Crée levelFor(xp), avec un niveau initial de 1 et un nouveau niveau tous les 100 points. Traite les valeurs négatives comme zéro.",
+    "entryPoint": "levelFor",
+    "xp": 150,
+    "starterCode": "local function levelFor(xp)\n    -- Écris ta logique ici\nend\nreturn levelFor",
+    "solution": "local function levelFor(xp)\n    return math.floor(math.max(0, xp) / 100) + 1\nend\nreturn levelFor",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Départ",
+        "args": [
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "id": "case-2",
+        "label": "Seuil",
+        "args": [
+          100
+        ],
+        "expected": 2
+      },
+      {
+        "id": "case-3",
+        "label": "Avant seuil",
+        "args": [
+          99
+        ],
+        "expected": 1
+      },
+      {
+        "id": "case-4",
+        "label": "Deux seuils",
+        "args": [
+          200
+        ],
+        "expected": 3
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nfor _, xp in {0, 99, 100, 200} do\n    print(xp, rule(xp))\nend",
+    "extraCode": "",
+    "verification": "Compare 99 et 100 dans Output. Ajoute une valeur intermédiaire à la boucle.",
+    "reflectionQuestion": "Quels niveaux correspondent à 99 et 100 XP ?",
+    "reflectionAnswer": "Respectivement 1 et 2."
+  },
+  {
+    "id": "roblox-missions",
+    "title": "Missions",
+    "description": "Déterminer si une mission est terminée.",
+    "difficulty": "intermediate",
+    "minutes": 40,
+    "prerequisites": [
+      "Conditions et fonctions"
+    ],
+    "objectives": [
+      "Déterminer si une mission est terminée.",
+      "Afficher un état selon la progression."
+    ],
+    "setup": "Crée ProjectLogic et un Script dans ServerScriptService. Prépare deux valeurs de progression dans le script.",
+    "explanation": "Une mission est terminée lorsque la quantité atteinte est au moins égale à la cible positive.",
+    "task": "Crée missionDone(progress, target), qui renvoie true si target est positif et progress atteint la cible.",
+    "entryPoint": "missionDone",
+    "xp": 150,
+    "starterCode": "local function missionDone(progress, target)\n    -- Écris ta logique ici\nend\nreturn missionDone",
+    "solution": "local function missionDone(progress, target)\n    return target > 0 and progress >= target\nend\nreturn missionDone",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Terminée",
+        "args": [
+          3,
+          3
+        ],
+        "expected": true
+      },
+      {
+        "id": "case-2",
+        "label": "En cours",
+        "args": [
+          2,
+          3
+        ],
+        "expected": false
+      },
+      {
+        "id": "case-3",
+        "label": "Sans cible",
+        "args": [
+          0,
+          0
+        ],
+        "expected": false
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal missions = {{progress = 2, target = 3}, {progress = 3, target = 3}}\nfor _, mission in missions do\n    print(\"Terminée\", rule(mission.progress, mission.target))\nend",
+    "extraCode": "",
+    "verification": "Change les valeurs des missions et prédis les deux résultats avant de lancer Play.",
+    "reflectionQuestion": "Une cible nulle doit-elle valider une mission ?",
+    "reflectionAnswer": "Non. La cible doit être strictement positive."
+  },
+  {
+    "id": "roblox-interface",
+    "title": "Interface utilisateur",
+    "description": "Mettre en forme un compteur pour une interface.",
+    "difficulty": "intermediate",
+    "minutes": 45,
+    "prerequisites": [
+      "Fonctions et concaténation"
+    ],
+    "objectives": [
+      "Mettre en forme un compteur pour une interface.",
+      "Mettre à jour un TextLabel depuis un LocalScript."
+    ],
+    "setup": "Dans ReplicatedStorage, crée un ModuleScript nommé ProjectLogic avec la fonction validée. Dans StarterGui, ajoute un ScreenGui contenant un TextLabel nommé TextLabel et un LocalScript de liaison.",
+    "explanation": "Un TextLabel affiche une chaîne. Le LocalScript peut mettre à jour Text à partir d’une fonction de formatage.",
+    "task": "Crée formatScore(score), qui renvoie le texte « Score : » suivi d’une espace et du nombre.",
+    "entryPoint": "formatScore",
+    "xp": 150,
+    "starterCode": "local function formatScore(score)\n    -- Écris ta logique ici\nend\nreturn formatScore",
+    "solution": "local function formatScore(score)\n    return \"Score : \" .. tostring(score)\nend\nreturn formatScore",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Zéro",
+        "args": [
+          0
+        ],
+        "expected": "Score : 0"
+      },
+      {
+        "id": "case-2",
+        "label": "Total",
+        "args": [
+          42
+        ],
+        "expected": "Score : 42"
+      },
+      {
+        "id": "case-3",
+        "label": "Un point",
+        "args": [
+          1
+        ],
+        "expected": "Score : 1"
+      }
+    ],
+    "studioCode": "-- À placer dans le LocalScript du ScreenGui\nlocal format = require(game:GetService(\"ReplicatedStorage\"):WaitForChild(\"ProjectLogic\"))\nlocal label = script.Parent:WaitForChild(\"TextLabel\")\nfor score = 0, 3 do\n    label.Text = format(score)\n    task.wait(1)\nend",
+    "extraCode": "",
+    "verification": "Lance Play et observe le texte changer quatre fois. Ajuste la taille du TextLabel pour rendre le texte lisible.",
+    "reflectionQuestion": "Pourquoi convertir le score avec tostring ?",
+    "reflectionAnswer": "TextLabel.Text attend une chaîne de caractères."
+  },
+  {
+    "id": "roblox-duel",
+    "title": "Combat fictif au tour par tour",
+    "description": "Modéliser une manche abstraite de duel par points.",
+    "difficulty": "advanced",
+    "minutes": 60,
+    "prerequisites": [
+      "Conditions composées et fonctions"
+    ],
+    "objectives": [
+      "Modéliser une manche abstraite de duel par points.",
+      "Séparer les règles de tour et leur affichage."
+    ],
+    "setup": "Crée ProjectLogic et un Script dans ServerScriptService. Le duel utilise uniquement des choix abstraits et des points de manche.",
+    "explanation": "Chaque choix gagne un point contre un autre choix selon une règle circulaire. Une égalité ne rapporte aucun point.",
+    "task": "Crée roundPoint(choice, other), avec les choix elan, garde, pause. elan gagne contre pause, pause contre garde, garde contre elan. Renvoie 1 si le premier gagne, sinon 0.",
+    "entryPoint": "roundPoint",
+    "xp": 200,
+    "starterCode": "local function roundPoint(choice, other)\n    -- Écris ta logique ici\nend\nreturn roundPoint",
+    "solution": "local function roundPoint(choice, other)\n    local wins = { elan = \"pause\", pause = \"garde\", garde = \"elan\" }\n    if wins[choice] and wins[choice] == other then return 1 end\n    return 0\nend\nreturn roundPoint",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Victoire",
+        "args": [
+          "elan",
+          "pause"
+        ],
+        "expected": 1
+      },
+      {
+        "id": "case-2",
+        "label": "Égalité",
+        "args": [
+          "garde",
+          "garde"
+        ],
+        "expected": 0
+      },
+      {
+        "id": "case-3",
+        "label": "Défaite",
+        "args": [
+          "pause",
+          "elan"
+        ],
+        "expected": 0
+      },
+      {
+        "id": "case-4",
+        "label": "Choix inconnu",
+        "args": [
+          "autre",
+          "elan"
+        ],
+        "expected": 0
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal rounds = {{\"elan\", \"pause\"}, {\"garde\", \"elan\"}, {\"pause\", \"pause\"}}\nlocal score = 0\nfor _, round in rounds do\n    score += rule(round[1], round[2])\n    print(\"Score de manche cumulé\", score)\nend",
+    "extraCode": "",
+    "verification": "Prévois le score final des trois tours, puis compare Output. Essaie une égalité supplémentaire.",
+    "reflectionQuestion": "Combien de points donnent une égalité et une victoire ?",
+    "reflectionAnswer": "Une égalité donne 0 et une victoire donne 1 dans ce modèle."
+  },
+  {
+    "id": "roblox-sauvegarde",
+    "title": "Système de sauvegarde",
+    "description": "Versionner une donnée de progression.",
+    "difficulty": "advanced",
+    "minutes": 70,
+    "prerequisites": [
+      "Tables et gestion des erreurs"
+    ],
+    "objectives": [
+      "Versionner une donnée de progression.",
+      "Découvrir les appels DataStore dans Studio."
+    ],
+    "setup": "Crée ProjectLogic et un Script dans ServerScriptService. Ajoute dans Workspace une Part LevelPad avec un ProximityPrompt. Pour les appels persistants, utilise une expérience de test publiée et consulte la documentation DataStore sur l’accès depuis Studio.",
+    "explanation": "La fonction normalise un niveau chargé. DataStoreService fournit la persistance dans une expérience publiée et ses appels peuvent échouer.",
+    "task": "Crée normalizeLevel(value), qui renvoie 1 si la valeur n’est pas un nombre valide ou est inférieure à 1, sinon son entier inférieur.",
+    "entryPoint": "normalizeLevel",
+    "xp": 200,
+    "starterCode": "local function normalizeLevel(value)\n    -- Écris ta logique ici\nend\nreturn normalizeLevel",
+    "solution": "local function normalizeLevel(value)\n    if type(value) ~= \"number\" or value ~= value or value == math.huge or value < 1 then return 1 end\n    return math.floor(value)\nend\nreturn normalizeLevel",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Absent",
+        "args": [
+          null
+        ],
+        "expected": 1
+      },
+      {
+        "id": "case-2",
+        "label": "Texte",
+        "args": [
+          "3"
+        ],
+        "expected": 1
+      },
+      {
+        "id": "case-3",
+        "label": "Niveau",
+        "args": [
+          4.8
+        ],
+        "expected": 4
+      },
+      {
+        "id": "case-4",
+        "label": "Négatif",
+        "args": [
+          -1
+        ],
+        "expected": 1
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal store = game:GetService(\"DataStoreService\"):GetDataStore(\"GuideLevels\")\nlocal Players = game:GetService(\"Players\")\nlocal levels = {}\nPlayers.PlayerAdded:Connect(function(player)\n    local ok, value = pcall(function() return store:GetAsync(tostring(player.UserId)) end)\n    if ok then levels[player] = rule(value) else warn(\"Chargement indisponible\") end\nend)\nworkspace:WaitForChild(\"LevelPad\"):WaitForChild(\"ProximityPrompt\").Triggered:Connect(function(player)\n    if levels[player] then\n        levels[player] += 1\n        print(\"Niveau\", levels[player])\n    end\nend)\nPlayers.PlayerRemoving:Connect(function(player)\n    local level = levels[player]\n    if level then\n        local ok = pcall(function()\n            store:UpdateAsync(tostring(player.UserId), function(old)\n                return math.max(rule(old), level)\n            end)\n        end)\n        if not ok then warn(\"Sauvegarde indisponible\") end\n    end\n    levels[player] = nil\nend)",
+    "extraCode": "",
+    "verification": "Teste la normalisation dans Academy. Dans une expérience de test configurée pour les appels, vérifie le chargement après une reconnexion. Ce modèle ne couvre pas les reprises après erreur ni les fermetures de serveur.",
+    "reflectionQuestion": "Pourquoi entourer les appels DataStore avec pcall ?",
+    "reflectionAnswer": "Un appel peut échouer. pcall permet au script de traiter cet échec."
+  },
+  {
+    "id": "roblox-multijoueur",
+    "title": "Architecture multijoueur",
+    "description": "Relier un client et un serveur par RemoteEvent.",
+    "difficulty": "advanced",
+    "minutes": 60,
+    "prerequisites": [
+      "Événements et fonctions"
+    ],
+    "objectives": [
+      "Relier un client et un serveur par RemoteEvent.",
+      "Conserver le calcul d’état côté serveur."
+    ],
+    "setup": "Crée ProjectLogic et un Script dans ServerScriptService. Ajoute aussi un LocalScript dans StarterPlayerScripts pour envoyer une demande de manche.",
+    "explanation": "Un RemoteEvent transporte une demande du client au serveur et une réponse vers le client. Le serveur calcule ici le numéro de manche.",
+    "task": "Crée nextRound(current, total), qui avance de 1 sans dépasser total.",
+    "entryPoint": "nextRound",
+    "xp": 200,
+    "starterCode": "local function nextRound(current, total)\n    -- Écris ta logique ici\nend\nreturn nextRound",
+    "solution": "local function nextRound(current, total)\n    return math.min(current + 1, total)\nend\nreturn nextRound",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Départ",
+        "args": [
+          0,
+          3
+        ],
+        "expected": 1
+      },
+      {
+        "id": "case-2",
+        "label": "Milieu",
+        "args": [
+          1,
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "id": "case-3",
+        "label": "Fin",
+        "args": [
+          3,
+          3
+        ],
+        "expected": 3
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal event = Instance.new(\"RemoteEvent\")\nevent.Name = \"GuideRound\"\nevent.Parent = game:GetService(\"ReplicatedStorage\")\nlocal rounds = {}\nevent.OnServerEvent:Connect(function(player)\n    rounds[player] = rule(rounds[player] or 0, 3)\n    event:FireClient(player, rounds[player])\nend)\ngame:GetService(\"Players\").PlayerRemoving:Connect(function(player) rounds[player] = nil end)",
+    "extraCode": "-- LocalScript dans StarterPlayerScripts\nlocal event = game:GetService(\"ReplicatedStorage\"):WaitForChild(\"GuideRound\")\nevent.OnClientEvent:Connect(function(round) print(\"Manche\", round) end)\nevent:FireServer()",
+    "verification": "En mode test avec deux joueurs, observe que chacun reçoit son propre numéro de manche.",
+    "reflectionQuestion": "Quel joueur reçoit la réponse de FireClient ?",
+    "reflectionAnswer": "Le joueur fourni par OnServerEvent pour cette demande."
+  },
+  {
+    "id": "roblox-classes",
+    "title": "Système de classes",
+    "description": "Décrire des rôles par des données.",
+    "difficulty": "advanced",
+    "minutes": 50,
+    "prerequisites": [
+      "Tables imbriquées et fonctions"
+    ],
+    "objectives": [
+      "Décrire des rôles par des données.",
+      "Sélectionner un rôle avec une valeur par défaut."
+    ],
+    "setup": "Crée ProjectLogic et un Script dans ServerScriptService. Définis les rôles dans une table locale au script.",
+    "explanation": "Une classe de personnage peut être décrite par un nom et des capacités de déplacement. Ici le rôle choisit une vitesse de marche.",
+    "task": "Crée roleSpeed(role), qui renvoie 20 pour éclaireur, 14 pour bâtisseur et 16 pour tout autre rôle.",
+    "entryPoint": "roleSpeed",
+    "xp": 200,
+    "starterCode": "local function roleSpeed(role)\n    -- Écris ta logique ici\nend\nreturn roleSpeed",
+    "solution": "local function roleSpeed(role)\n    local speeds = { [\"éclaireur\"] = 20, [\"bâtisseur\"] = 14 }\n    return speeds[role] or 16\nend\nreturn roleSpeed",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Éclaireur",
+        "args": [
+          "éclaireur"
+        ],
+        "expected": 20
+      },
+      {
+        "id": "case-2",
+        "label": "Bâtisseur",
+        "args": [
+          "bâtisseur"
+        ],
+        "expected": 14
+      },
+      {
+        "id": "case-3",
+        "label": "Défaut",
+        "args": [
+          "autre"
+        ],
+        "expected": 16
+      }
+    ],
+    "studioCode": "local rule = require(script.Parent:WaitForChild(\"ProjectLogic\"))\nlocal Players = game:GetService(\"Players\")\nlocal function onJoin(player)\n    local function onCharacter(character)\n        local humanoid = character:WaitForChild(\"Humanoid\")\n        humanoid.WalkSpeed = rule(\"bâtisseur\")\n    end\n    player.CharacterAdded:Connect(onCharacter)\n    if player.Character then onCharacter(player.Character) end\nend\nPlayers.PlayerAdded:Connect(onJoin)\nfor _, player in Players:GetPlayers() do onJoin(player) end",
+    "extraCode": "",
+    "verification": "Change le rôle choisi dans le script et compare la vitesse de marche en mode Play.",
+    "reflectionQuestion": "Quelle vitesse reçoit un rôle inconnu ?",
+    "reflectionAnswer": "16, la valeur par défaut du modèle."
+  },
+  {
+    "id": "roblox-progression",
+    "title": "Progression complète",
+    "description": "Calculer niveau et expérience restante.",
+    "difficulty": "advanced",
+    "minutes": 70,
+    "prerequisites": [
+      "Tables, niveaux et fonctions"
+    ],
+    "objectives": [
+      "Calculer niveau et expérience restante.",
+      "Relier progression et récompenses à un état."
+    ],
+    "setup": "Crée ProjectLogic et un Script dans ServerScriptService. Le script affiche les valeurs de progression pour une série de gains.",
+    "explanation": "Une tranche de 100 XP donne un niveau. Le reste représente les XP dans la tranche actuelle. Les récompenses d’activités doivent être attribuées une seule fois dans le système qui les enregistre.",
+    "task": "Crée progressLevel(total), qui renvoie le niveau pour un total non négatif, avec 100 XP par niveau et un niveau initial de 1.",
+    "entryPoint": "progressLevel",
+    "xp": 200,
+    "starterCode": "local function progressLevel(total)\n    -- Écris ta logique ici\nend\nreturn progressLevel",
+    "solution": "local function progressLevel(total)\n    return math.floor(math.max(0, total) / 100) + 1\nend\nreturn progressLevel",
+    "tests": [
+      {
+        "id": "case-1",
+        "label": "Départ",
+        "args": [
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "id": "case-2",
+        "label": "Avant seuil",
+        "args": [
+          99
+        ],
+        "expected": 1
+      },
+      {
+        "id": "case-3",
+        "label": "Seuil",
+        "args": [
+          100
+        ],
+        "expected": 2
+      },
+      {
+        "id": "case-4",
+        "label": "Deux niveaux",
+        "args": [
+          200
+        ],
+        "expected": 3
+      }
+    ],
+    "studioCode": "local total = 0\nlocal rewarded = {}\nlocal function grant(id, amount)\n    if rewarded[id] then return end\n    rewarded[id] = true\n    total += amount\n    print(\"XP\", total, \"Niveau\", rule(total), \"Reste\", total % 100)\nend\ngrant(\"mission-1\", 40)\ngrant(\"mission-2\", 60)\ngrant(\"mission-1\", 40)",
+    "extraCode": "",
+    "verification": "Calcule les niveaux attendus pour chaque gain. Ajoute une récompense et observe le passage du seuil.",
+    "reflectionQuestion": "Pourquoi le second gain de mission-1 ne change-t-il pas le total ?",
+    "reflectionAnswer": "La table rewarded mémorise les identifiants déjà crédités."
+  }
+]
