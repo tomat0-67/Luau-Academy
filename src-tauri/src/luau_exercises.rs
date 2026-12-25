@@ -264,6 +264,39 @@ mod tests {
     }
 
     #[test]
+    fn guided_project_solutions_pass_real_luau_tests() {
+        #[derive(serde::Deserialize)]
+        #[serde(rename_all = "camelCase")]
+        struct Project {
+            id: String,
+            solution: String,
+            entry_point: String,
+            tests: Vec<TestCase>,
+        }
+        let projects: Vec<Project> =
+            serde_json::from_str(include_str!("../../content/projects/guided-projects.json"))
+                .unwrap();
+        assert_eq!(projects.len(), 16);
+        for project in projects {
+            let result = run_tests(ExerciseInput {
+                source: project.solution,
+                entry_point: project.entry_point,
+                tests: project.tests,
+            });
+            assert!(
+                result.tests.iter().all(|test| test.passed),
+                "{}: {:?}",
+                project.id,
+                result
+                    .tests
+                    .iter()
+                    .map(|test| &test.message)
+                    .collect::<Vec<_>>()
+            );
+        }
+    }
+
+    #[test]
     fn stops_long_running_code() {
         assert!(
             !run_tests(input(

@@ -226,3 +226,7 @@ Le moteur propose huit types d’exercices avec indices, corrections, tentatives
 ### Sauvegardes locales
 
 Dans **Paramètres → Stockage et sauvegardes**, prépare un export JSON, importe une sauvegarde ou restaure un point local. Le guide [stockage et sauvegardes](docs/storage.md) détaille la migration et les limites par plateforme.
+
+### Projets Roblox guidés
+
+Le catalogue propose 16 projets avec exercices Luau, étapes et suivi local. Voir le [guide des projets](docs/guided-projects.md) pour la validation et les limites de l’intégration Studio.

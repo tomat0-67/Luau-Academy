@@ -297,3 +297,15 @@ button.nav-item:hover { background: var(--surface-hover); color: var(--text); }
 .storage-field button { justify-self: start; }
 .storage-field ul { display: grid; gap: .5rem; padding-left: 1.25rem; }
 .storage-warning { margin: 1rem; padding: 1rem; border: 1px solid #d59a50; border-radius: .6rem; }
+
+.guide-filters { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0 1.5rem; }
+.guide-filters label, .guide-section { display: grid; gap: .75rem; }
+.guide-filters input, .guide-filters select { border: 1px solid var(--border); border-radius: .5rem; padding: .6rem; color: var(--text); background: var(--surface-inset); }
+.guide-group-title { margin: 1.5rem 0 .8rem; }
+.guide-meta { display: flex; align-items: center; gap: .8rem; }
+.guide-steps { display: grid; gap: 1rem; padding: 0; list-style: none; }
+.guide-section { padding: 1.25rem; margin-bottom: 1rem; min-width: 0; }
+.guide-section ul { padding-left: 1.25rem; list-style: disc; }
+.guide-check { display: flex; align-items: center; gap: .6rem; }
+.guide-check input { accent-color: var(--violet); width: 1.1rem; height: 1.1rem; }
+.guided-project .playground-editor { min-width: 0; }
