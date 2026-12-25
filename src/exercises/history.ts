@@ -1,3 +1,4 @@
+import { localStore } from '../storage/local'
 import type { Exercise } from './model'
 import { exerciseBank } from './bank'
 import type { ValidationResult } from './engine'
@@ -8,7 +9,7 @@ export type ExerciseAttempt = { exerciseId: string; status: 'passed' | 'failed';
 
 export function readExerciseHistory(): ExerciseAttempt[] {
   try {
-    const data: unknown = JSON.parse(window.localStorage.getItem(historyKey) ?? '[]')
+    const data: unknown = JSON.parse(localStore.getItem(historyKey) ?? '[]')
     if (!Array.isArray(data)) return []
     return data.filter((item): item is ExerciseAttempt => item !== null && typeof item === 'object' && typeof item.exerciseId === 'string' && (item.status === 'passed' || item.status === 'failed') && typeof item.feedback === 'string' && typeof item.date === 'string' && Number.isFinite(item.xp) && item.xp >= 0)
   } catch { return [] }
@@ -21,7 +22,7 @@ export function recordAttempt(exercise: Exercise, result: ValidationResult): { a
   const alreadyPassed = progress.activities.some((item) => (item.kind === 'exercise' || item.kind === 'challenge') && item.id === exercise.id)
   const attempt: ExerciseAttempt = { exerciseId: exercise.id, status: result.status, feedback: result.feedback, date: new Date().toISOString(), xp: result.status === 'passed' && !alreadyPassed ? exercise.xp : 0 }
   try {
-    window.localStorage.setItem(historyKey, JSON.stringify([...history, attempt]))
+    localStore.setItem(historyKey, JSON.stringify([...history, attempt]))
     if (result.status === 'passed' && !recordValidatedExercise(exercise.id).saved) return { attempt, saved: false }
     return { attempt, saved: true }
   }

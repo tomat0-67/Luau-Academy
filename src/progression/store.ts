@@ -1,3 +1,4 @@
+import { localStore } from '../storage/local'
 import { tutorialCourse } from '../learning/course'
 import { exerciseBank } from '../exercises/bank'
 import { logicProjects } from '../projects/catalog'
@@ -48,7 +49,7 @@ function cleanActivities(values: unknown): Activity[] {
 
 function migrateAttempts(): Activity[] {
   try {
-    const attempts: unknown = JSON.parse(window.localStorage.getItem(legacyAttemptsKey) ?? '[]')
+    const attempts: unknown = JSON.parse(localStore.getItem(legacyAttemptsKey) ?? '[]')
     if (!Array.isArray(attempts)) return []
     return cleanActivities(attempts.flatMap((attempt: unknown) => {
       if (!attempt || typeof attempt !== 'object' || !('status' in attempt) || attempt.status !== 'passed' || !('exerciseId' in attempt) || typeof attempt.exerciseId !== 'string' || !('date' in attempt)) return []
@@ -59,12 +60,12 @@ function migrateAttempts(): Activity[] {
 }
 
 function persist(progress: Progress): boolean {
-  try { window.localStorage.setItem(progressKey, JSON.stringify(progress)); return true } catch { return false }
+  try { localStore.setItem(progressKey, JSON.stringify(progress)); return true } catch { return false }
 }
 
 export function readProgress(): Progress {
   try {
-    const raw = window.localStorage.getItem(progressKey)
+    const raw = localStore.getItem(progressKey)
     if (raw === null) {
       const initial = { ...empty(), activities: migrateAttempts() }
       persist(initial)
