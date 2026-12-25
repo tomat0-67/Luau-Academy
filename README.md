@@ -111,10 +111,10 @@ npm run tauri:dev
 
 ### Icônes
 
-Après `npm ci`, générer les formats d’icônes Tauri depuis le fichier SVG avant de créer les paquets Linux/Windows/macOS ou d’initialiser Android/iOS :
+Les icônes sont générées automatiquement avant les builds Tauri. Pour les préparer explicitement :
 
 ```bash
-npm run tauri -- icon src-tauri/icons/icon.svg
+npm run prepare:icons
 ```
 
 ### Build Linux
@@ -153,51 +153,9 @@ Les fiches pédagogiques sont regroupées par domaine dans `content/courses/luau
 
 Les exemples de cours sont étudiés et copiés dans Roblox Studio. Les exercices de programmation sont exécutés dans la VM Luau native de Tauri. Roblox propose officiellement Studio pour Windows et macOS, pas Linux. Les instructions Roblox de ce parcours nécessitent donc Studio sur un ordinateur pris en charge. Voir la [configuration officielle de Roblox Studio](https://create.roblox.com/docs/studio/setup), la [référence Luau](https://luau.org/syntax/) et la [documentation de sécurité client-serveur](https://create.roblox.com/docs/scripting/security/client-server-boundary).
 
-## Windows 10/11
+## Windows, Android et iOS
 
-Installer Node.js 22.12+, Rust stable avec la cible MSVC, **Microsoft C++ Build Tools** avec la charge « Desktop development with C++ », et le runtime **Microsoft Edge WebView2**. Puis, dans PowerShell à la racine du dépôt :
-
-```powershell
-npm ci
-npm run tauri:dev
-```
-
-Pour créer un build Windows, exécuter `npm run tauri:build` sur Windows. Un build Arch Linux ne valide pas le build Windows.
-
-## Android
-
-Android peut être préparé depuis Linux, Windows ou macOS. Installer Android Studio, puis depuis son SDK Manager : Android SDK Platform, Platform-Tools, Build-Tools, Command-line Tools et NDK (Side by side). Après l’installation, configurer `JAVA_HOME`, `ANDROID_HOME` et `NDK_HOME`.
-
-Exemple Linux avec le SDK installé dans `~/Android/Sdk` et Android Studio dans `/opt/android-studio` (adapter ces chemins si nécessaire) :
-
-```bash
-export JAVA_HOME=/opt/android-studio/jbr
-export ANDROID_HOME="$HOME/Android/Sdk"
-export NDK_HOME="$ANDROID_HOME/ndk/$(ls -1 "$ANDROID_HOME/ndk" | tail -n 1)"
-export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin"
-rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
-npm ci
-npm run tauri -- icon src-tauri/icons/icon.svg
-npm run android:init
-npm run android:dev
-```
-
-Pour compiler le paquet Android : `npm run android:build`. La génération nécessite le SDK et le NDK configurés. Ce dépôt n’a pas encore été validé sur un appareil ou un émulateur Android.
-
-## iOS et macOS
-
-Les builds iOS ne peuvent être créés que sur macOS avec la version complète de Xcode (pas seulement les Command Line Tools), CocoaPods et Rust. Installer Xcode, l’ouvrir une fois pour terminer sa configuration, puis installer CocoaPods avec Homebrew :
-
-```bash
-brew install cocoapods
-rustup target add aarch64-apple-ios x86_64-apple-ios aarch64-apple-ios-sim
-npm ci
-npm run tauri -- icon src-tauri/icons/icon.svg
-npm run ios:init
-npm run ios:dev
-```
-
-`npm run ios:build` compile la version iOS. Un Mac avec Xcode est également requis pour construire et tester la version macOS. Ces plateformes ne sont pas validées par le build Linux.
+Le [guide multiplateforme](docs/platforms.md) détaille les prérequis, commandes de compilation, installateurs Windows, APK/AAB Android et préparation Xcode. Les builds natifs doivent être exécutés sur les hôtes correspondants.
 
 ## Configuration et architecture
 
@@ -211,7 +169,7 @@ Voir [ARCHITECTURE.md](ARCHITECTURE.md) et [ROADMAP.md](ROADMAP.md) pour les lim
 
 ## Compatibilité vérifiée
 
-Le build frontend, les tests Vitest et Playwright, `cargo check` et la compilation de l’exécutable Tauri Linux ont été exécutés avec succès sur Arch Linux. Windows, Android, macOS et iOS demandent leurs outils natifs et leurs propres vérifications avant de pouvoir être annoncés comme pris en charge.
+Les résultats de compilation et les limites par plateforme sont consignés dans le [guide multiplateforme](docs/platforms.md).
 
 ## Navigation et dashboard
 
@@ -230,3 +188,7 @@ Dans **Paramètres → Stockage et sauvegardes**, prépare un export JSON, impor
 ### Projets Roblox guidés
 
 Le catalogue propose 16 projets avec exercices Luau, étapes et suivi local. Voir le [guide des projets](docs/guided-projects.md) pour la validation et les limites de l’intégration Studio.
+
+### Builds multiplateformes
+
+Le guide [installation et builds par plateforme](docs/platforms.md) décrit les commandes Linux, Windows, Android et iOS, les prérequis et les limites des vérifications. Le script `npm run platform:check -- linux` vérifie les prérequis Linux.
