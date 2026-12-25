@@ -288,3 +288,12 @@ button.nav-item:hover { background: var(--surface-hover); color: var(--text); }
 .progress-goal-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .progress-goal-form input { width: 80px; padding: 7px; color: var(--text); background: var(--surface-inset); border: 1px solid var(--border); border-radius: 6px; }
 .project-workbench textarea { width: 100%; min-height: 210px; padding: 12px; margin: 12px 0; background: var(--surface-inset); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: 14px/1.5 ui-monospace, monospace; }
+
+.storage-panel { display: grid; gap: 1.25rem; }
+.storage-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.storage-field { display: grid; gap: .65rem; min-width: 0; }
+.storage-field textarea, .storage-field input[type="file"] { width: 100%; color: var(--text-primary, inherit); background: transparent; border: 1px solid var(--border, #555); border-radius: .5rem; padding: .65rem; }
+.storage-field textarea { font: .85rem/1.5 monospace; resize: vertical; }
+.storage-field button { justify-self: start; }
+.storage-field ul { display: grid; gap: .5rem; padding-left: 1.25rem; }
+.storage-warning { margin: 1rem; padding: 1rem; border: 1px solid #d59a50; border-radius: .6rem; }

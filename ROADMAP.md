@@ -7,7 +7,7 @@ This roadmap records work not yet delivered; entries are not implemented feature
 - [x] Tauri 2 + React + TypeScript strict baseline
 - [x] Vite + Tailwind CSS setup
 - [x] CodeMirror 6 dependency
-- [x] Rust application shell and SQLite plugin preparation
+- [x] Rust application shell and SQLite persistence
 - [x] Vitest and Playwright setup
 - [x] Linux desktop development path and mobile setup instructions
 - [x] Responsive application shell with desktop sidebar and touch-friendly mobile navigation
@@ -24,7 +24,7 @@ This roadmap records work not yet delivered; entries are not implemented feature
 - [ ] Exercise authoring and correction flow
 - [x] Luau syntax support and runtime integration in the CodeMirror editor
 - [ ] Evaluate process-level isolation and configurable memory limits for the Luau runtime
-- [ ] Local database schema, migrations, and offline progress storage
+- [x] Local database schema, migrations, offline progress storage, and backups
 - [x] Local progression, achievements, statistics and tested logic mini-projects
 - [ ] Responsive mobile interaction review and platform-specific QA
 

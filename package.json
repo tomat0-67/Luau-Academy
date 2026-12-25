@@ -30,7 +30,6 @@
     "@codemirror/search": "6.7.3",
     "@fazelstudio/codemirror-lang-luau": "0.1.1",
     "@tauri-apps/api": "^2.9.1",
-    "@tauri-apps/plugin-sql": "^2.3.2",
     "codemirror": "6.0.2",
     "luau-web": "1.5.1",
     "react": "^19.3.0",
