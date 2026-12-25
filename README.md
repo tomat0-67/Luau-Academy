@@ -203,7 +203,7 @@ npm run ios:dev
 
 - Copier `.env.example` vers `.env` pour les variables locales de développement. Ne pas ajouter de secrets dans les variables `VITE_*` : elles sont intégrées au frontend.
 - `src/` contient l’interface et les modules applicatifs; `src-tauri/` le backend Rust; `content/` les contenus pédagogiques; le runtime natif est intégré dans `src-tauri/src/` et le Playground dans `src/runtime/`.
-- SQLite est préparé par le plugin Rust, mais aucun schéma ni service de stockage applicatif n’est encore livré.
+- Les données sont enregistrées dans SQLite via Rust sous Tauri et dans IndexedDB en développement web. Les paramètres proposent export, import et restauration. Voir [le guide de stockage](docs/storage.md).
 - Le Playground utilise CodeMirror 6 pour éditer plusieurs fichiers et exécute le fichier actif avec Luau. Voir le [guide du Playground](docs/playground.md).
 - Les exercices et le Playground utilisent une VM Luau native dans Tauri. Le navigateur utilise WebAssembly dans un Worker pour le Playground.
 
@@ -222,3 +222,7 @@ Les adresses des pages et les limites du Playground sont décrites dans [docs/na
 ## Exercices
 
 Le moteur propose huit types d’exercices avec indices, corrections, tentatives et XP locales. La validation des exercices de programmation utilise la VM Luau native dans l’application Tauri. Voir [le guide du moteur](docs/exercise-engine.md).
+
+### Sauvegardes locales
+
+Dans **Paramètres → Stockage et sauvegardes**, prépare un export JSON, importe une sauvegarde ou restaure un point local. Le guide [stockage et sauvegardes](docs/storage.md) détaille la migration et les limites par plateforme.
