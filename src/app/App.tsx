@@ -1,3 +1,5 @@
+import { StorageBanner } from '../storage/StorageBanner'
+import { localStore } from '../storage/local'
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { Button, Dropdown, Icon, Modal, Toast, Tooltip, type IconName } from '../components/ui'
 import { readProfileName } from '../progression/profile'
@@ -42,7 +44,7 @@ const routeTitles: Record<AppRoute['page'], string> = {
 }
 
 function readPreference(key: string, fallback: string) {
-  try { return window.localStorage.getItem(key) ?? fallback } catch { return fallback }
+  try { return localStore.getItem(key) ?? fallback } catch { return fallback }
 }
 
 function isActive(route: AppRoute, item: NavItem) {
@@ -90,12 +92,12 @@ export default function App() {
 
   const changeTheme = useCallback((value: Theme) => {
     setThemeState(value)
-    try { window.localStorage.setItem('luau-academy.theme', value) } catch { /* The selected theme stays active for this session. */ }
+    try { localStore.setItem('luau-academy.theme', value) } catch { /* The selected theme stays active for this session. */ }
     setToastMessage(value === 'dark' ? 'Thème sombre activé' : 'Thème clair activé')
   }, [])
   const changeReducedMotion = useCallback((value: boolean) => {
     setReducedMotionState(value)
-    try { window.localStorage.setItem('luau-academy.reduced-motion', String(value)) } catch { /* The preference stays active for this session. */ }
+    try { localStore.setItem('luau-academy.reduced-motion', String(value)) } catch { /* The preference stays active for this session. */ }
     setToastMessage(value ? 'Animations réduites' : 'Animations réactivées')
   }, [])
   const closeSettings = useCallback(() => setSettingsOpen(false), [])
@@ -119,6 +121,7 @@ export default function App() {
 
     <main className="main-area">
       <header className="topbar"><div className="breadcrumbs"><button type="button" onClick={() => go('/')} className="breadcrumb-home">Luau Academy</button><Icon name="chevron" size={14} className="crumb-chevron" /><strong>{routeTitles[route.page]}</strong></div><div className="topbar-actions"><Tooltip label="Préférences rapides"><Button className="icon-button top-settings" aria-label="Ouvrir les préférences rapides" size="icon" variant="ghost" onClick={() => setSettingsOpen(true)}><Icon name="settings" /></Button></Tooltip><Dropdown label={displayName} items={menuItems} /></div></header>
+      <StorageBanner />
       <div className="page-content" key={routeKey}><RouteErrorBoundary key={routeKey} fallback={<RouteErrorPage navigate={go} />}><Suspense fallback={<LoadingState />}><RouteView route={route} navigate={go} displayName={displayName} onDisplayNameChange={setDisplayName} theme={theme} onThemeChange={changeTheme} reducedMotion={reducedMotion} onReducedMotionChange={changeReducedMotion} /></Suspense></RouteErrorBoundary></div>
     </main>
 
