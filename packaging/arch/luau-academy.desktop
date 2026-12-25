@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Luau Academy
+Comment=Apprendre Luau pour Roblox
+Exec=luau-academy
+Icon=luau-academy
+Terminal=false
+Categories=Education;
+StartupNotify=true
