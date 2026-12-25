@@ -1,3 +1,4 @@
+import { localStore } from '../storage/local'
 import { useState } from 'react'
 import { Badge, Button, Card, CodeBlock, Icon } from '../components/ui'
 import { tutorialCourse } from '../learning/course'
@@ -21,7 +22,7 @@ export function ProjectsPage({ navigate }: { navigate: (to: string) => void }) {
 }
 
 function readDraft(project: LogicProject) {
-  try { return window.localStorage.getItem(`luau-academy.project-draft.${project.id}`) ?? project.starterCode } catch { return project.starterCode }
+  try { return localStore.getItem(`luau-academy.project-draft.${project.id}`) ?? project.starterCode } catch { return project.starterCode }
 }
 
 function ProjectWorkbench({ project, navigate }: { project: LogicProject; navigate: (to: string) => void }) {
@@ -36,7 +37,7 @@ function ProjectWorkbench({ project, navigate }: { project: LogicProject; naviga
     setSource(value)
     setResult(null)
     setMessage('')
-    try { window.localStorage.setItem(`luau-academy.project-draft.${project.id}`, value) } catch { setMessage('Le brouillon ne peut pas être enregistré.') }
+    try { localStore.setItem(`luau-academy.project-draft.${project.id}`, value) } catch { setMessage('Le brouillon ne peut pas être enregistré.') }
   }
 
   async function validate() {
