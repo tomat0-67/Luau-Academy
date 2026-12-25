@@ -25,7 +25,7 @@ This roadmap records work not yet delivered; entries are not implemented feature
 - [x] Luau syntax support and runtime integration in the CodeMirror editor
 - [ ] Evaluate process-level isolation and configurable memory limits for the Luau runtime
 - [ ] Local database schema, migrations, and offline progress storage
-- [ ] Projects, progression, achievements, and statistics
+- [x] Local progression, achievements, statistics and tested logic mini-projects
 - [ ] Responsive mobile interaction review and platform-specific QA
 
 ## Exercise engine

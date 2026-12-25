@@ -1,9 +1,14 @@
 import { Badge, Card, Icon } from '../components/ui'
-import { readCompletedLessonIds, getCourseAchievements } from '../learning/progress'
-import { tutorialCourse } from '../learning/course'
-import { EmptyState, PageHeader } from './PageParts'
+import { getAchievements } from '../progression/achievements'
+import { readProgress } from '../progression/store'
+import { PageHeader } from './PageParts'
 
 export function AchievementsPage() {
-  const achievements = getCourseAchievements(readCompletedLessonIds().length)
-  return <div className="content-page"><PageHeader eyebrow="APPRENTISSAGE" title="Succès" description="Les succès sont calculés à partir des leçons terminées sur cet appareil." aside={<Badge tone="neutral">{achievements.length} débloqué{achievements.length === 1 ? '' : 's'}</Badge>} />{achievements.length ? <div className="achievement-page-list">{achievements.map((achievement) => <Card as="article" className="achievement-page-card" key={achievement.id}><span className="achievement-mark"><Icon name="trophy" /></span><div><h2>{achievement.title}</h2><p>{achievement.detail}</p></div><Badge tone="green">Débloqué</Badge></Card>)}</div> : <EmptyState icon="trophy" title="Aucun succès pour le moment" detail={`Termine une leçon de « ${tutorialCourse.title} » pour débloquer ton premier succès.`} />}</div>
+  const achievements = getAchievements(readProgress())
+  const unlocked = achievements.filter((item) => item.unlockedAt).length
+  return <div className="content-page"><PageHeader eyebrow="APPRENTISSAGE" title="Succès" description="Les succès se débloquent grâce à tes activités validées sur cet appareil." aside={<Badge tone="neutral">{unlocked} / {achievements.length} débloqués</Badge>} />
+    <div className="achievement-page-list">{achievements.map((item) => <Card as="article" className="achievement-page-card" key={item.id}><span className="achievement-mark"><Icon name="trophy" /></span>
+      <div><h2>{item.title}</h2><p>{item.detail}</p></div><Badge tone={item.unlockedAt ? 'green' : 'neutral'}>{item.unlockedAt ? 'Débloqué' : 'À débloquer'}</Badge>
+    </Card>)}</div>
+  </div>
 }

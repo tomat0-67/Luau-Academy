@@ -1,5 +1,7 @@
 import type { Exercise } from './model'
+import { exerciseBank } from './bank'
 import type { ValidationResult } from './engine'
+import { readProgress, recordValidatedExercise } from '../progression/store'
 
 const historyKey = 'luau-academy.exercise-results.v1'
 export type ExerciseAttempt = { exerciseId: string; status: 'passed' | 'failed'; feedback: string; date: string; xp: number }
@@ -14,13 +16,20 @@ export function readExerciseHistory(): ExerciseAttempt[] {
 
 export function recordAttempt(exercise: Exercise, result: ValidationResult): { attempt: ExerciseAttempt | null; saved: boolean } {
   if (result.status === 'unavailable') return { attempt: null, saved: false }
+  const progress = readProgress()
   const history = readExerciseHistory()
-  const alreadyPassed = history.some((item) => item.exerciseId === exercise.id && item.status === 'passed')
+  const alreadyPassed = progress.activities.some((item) => (item.kind === 'exercise' || item.kind === 'challenge') && item.id === exercise.id)
   const attempt: ExerciseAttempt = { exerciseId: exercise.id, status: result.status, feedback: result.feedback, date: new Date().toISOString(), xp: result.status === 'passed' && !alreadyPassed ? exercise.xp : 0 }
-  try { window.localStorage.setItem(historyKey, JSON.stringify([...history, attempt])); return { attempt, saved: true } }
+  try {
+    window.localStorage.setItem(historyKey, JSON.stringify([...history, attempt]))
+    if (result.status === 'passed' && !recordValidatedExercise(exercise.id).saved) return { attempt, saved: false }
+    return { attempt, saved: true }
+  }
   catch { return { attempt, saved: false } }
 }
 
 export function getEarnedExerciseXp() {
-  return readExerciseHistory().reduce((total, item) => total + item.xp, 0)
+  return readProgress().activities
+    .filter((item) => item.kind === 'exercise' || item.kind === 'challenge')
+    .reduce((total, item) => total + (exerciseBank.find((exercise) => exercise.id === item.id)?.xp ?? 0), 0)
 }

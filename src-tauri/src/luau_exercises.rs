@@ -241,6 +241,29 @@ mod tests {
     }
 
     #[test]
+    fn project_solutions_pass_real_luau_tests() {
+        #[derive(serde::Deserialize)]
+        #[serde(rename_all = "camelCase")]
+        struct Project {
+            solution: String,
+            entry_point: String,
+            tests: Vec<TestCase>,
+        }
+        let projects: Vec<Project> =
+            serde_json::from_str(include_str!("../../content/projects/logic-projects.json"))
+                .unwrap();
+        assert_eq!(projects.len(), 3);
+        for project in projects {
+            let result = run_tests(ExerciseInput {
+                source: project.solution,
+                entry_point: project.entry_point,
+                tests: project.tests,
+            });
+            assert!(result.tests.iter().all(|test| test.passed));
+        }
+    }
+
+    #[test]
     fn stops_long_running_code() {
         assert!(
             !run_tests(input(

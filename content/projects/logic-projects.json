@@ -1,0 +1,128 @@
+[
+  {
+    "id": "checkpoints",
+    "title": "Logique de checkpoints",
+    "description": "Construis la règle de progression d’un petit parcours.",
+    "task": "Écris advanceCheckpoint(current, touched). Avance de 1 uniquement si touched est le prochain checkpoint. La progression s’arrête à 3.",
+    "entryPoint": "advanceCheckpoint",
+    "xp": 100,
+    "starterCode": "local function advanceCheckpoint(current, touched)\n    -- Écris la règle ici\nend\nreturn advanceCheckpoint",
+    "solution": "local function advanceCheckpoint(current, touched)\n    if current < 3 and touched == current + 1 then\n        return current + 1\n    end\n    return current\nend\nreturn advanceCheckpoint",
+    "tests": [
+      {
+        "id": "first",
+        "label": "Premier checkpoint",
+        "args": [
+          0,
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "id": "skip",
+        "label": "Checkpoint ignoré",
+        "args": [
+          0,
+          3
+        ],
+        "expected": 0
+      },
+      {
+        "id": "repeat",
+        "label": "Contact répété",
+        "args": [
+          2,
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "id": "finish",
+        "label": "Arrivée atteinte",
+        "args": [
+          3,
+          4
+        ],
+        "expected": 3
+      }
+    ]
+  },
+  {
+    "id": "cristaux",
+    "title": "Inventaire de cristaux",
+    "description": "Évite de compter deux fois un cristal collecté.",
+    "task": "Écris collectCrystal(count, alreadyCollected). Renvoie count + 1 si le cristal est nouveau, sinon renvoie count.",
+    "entryPoint": "collectCrystal",
+    "xp": 100,
+    "starterCode": "local function collectCrystal(count, alreadyCollected)\n    -- Écris la règle ici\nend\nreturn collectCrystal",
+    "solution": "local function collectCrystal(count, alreadyCollected)\n    if alreadyCollected then return count end\n    return count + 1\nend\nreturn collectCrystal",
+    "tests": [
+      {
+        "id": "new",
+        "label": "Nouveau cristal",
+        "args": [
+          2,
+          false
+        ],
+        "expected": 3
+      },
+      {
+        "id": "old",
+        "label": "Cristal déjà pris",
+        "args": [
+          2,
+          true
+        ],
+        "expected": 2
+      },
+      {
+        "id": "first",
+        "label": "Premier cristal",
+        "args": [
+          0,
+          false
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "cooperation",
+    "title": "Départ coopératif",
+    "description": "Détermine si une équipe peut terminer une manche.",
+    "task": "Écris canFinish(ready, total). Renvoie true si total est positif et que tous les joueurs sont prêts.",
+    "entryPoint": "canFinish",
+    "xp": 120,
+    "starterCode": "local function canFinish(ready, total)\n    -- Écris la règle ici\nend\nreturn canFinish",
+    "solution": "local function canFinish(ready, total)\n    return total > 0 and ready >= total\nend\nreturn canFinish",
+    "tests": [
+      {
+        "id": "ready",
+        "label": "Équipe prête",
+        "args": [
+          3,
+          3
+        ],
+        "expected": true
+      },
+      {
+        "id": "waiting",
+        "label": "Joueur en attente",
+        "args": [
+          2,
+          3
+        ],
+        "expected": false
+      },
+      {
+        "id": "empty",
+        "label": "Équipe vide",
+        "args": [
+          0,
+          0
+        ],
+        "expected": false
+      }
+    ]
+  }
+]

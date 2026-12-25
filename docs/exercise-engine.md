@@ -4,7 +4,7 @@ La banque dans `src/exercises/bank.ts` décrit huit types d’exercices. Le mod�
 
 Les QCM, questions vrai ou faux, recherches d’erreur et questions de compréhension utilisent les réponses de la banque. Les indices apparaissent un à un. Une validation réussie rapporte les XP une seule fois. Les tentatives suivantes restent dans l’historique sans ajouter de XP.
 
-Le stockage utilise le stockage local de la webview ou du navigateur. Les XP des exercices sont affichés séparément des indicateurs de démonstration du dashboard.
+Le stockage utilise le stockage local de la webview ou du navigateur. Les validations alimentent le dashboard. Voir [progression](progression.md).
 
 ## Exercices de programmation
 

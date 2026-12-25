@@ -6,6 +6,7 @@ import { RouteErrorBoundary } from './RouteErrorBoundary'
 import { LoadingState, NotFoundPage, RouteErrorPage } from '../pages/AppStates'
 import { SettingsPanel } from '../pages/SettingsPanel'
 import { exerciseBank } from '../exercises/bank'
+import { useLearningClock } from '../progression/useLearningClock'
 import { getLuauRunner } from '../exercises/luauRunner'
 
 const DashboardPage = lazy(() => import('../pages/DashboardPage').then((module) => ({ default: module.DashboardPage })))
@@ -16,6 +17,7 @@ const ExercisesPage = lazy(() => import('../pages/ExerciseEnginePages').then((mo
 const ExerciseEnginePage = lazy(() => import('../pages/ExerciseEnginePages').then((module) => ({ default: module.ExerciseEnginePage })))
 const ExerciseDetailPage = lazy(() => import('../pages/ExercisesPage').then((module) => ({ default: module.ExerciseDetailPage })))
 const PlaygroundPage = lazy(() => import('../pages/PlaceholderPages').then((module) => ({ default: module.PlaygroundPage })))
+const ProjectPage = lazy(() => import('../pages/ProjectsPage').then((module) => ({ default: module.ProjectPage })))
 const ProjectsPage = lazy(() => import('../pages/PlaceholderPages').then((module) => ({ default: module.ProjectsPage })))
 const AchievementsPage = lazy(() => import('../pages/AchievementsPage').then((module) => ({ default: module.AchievementsPage })))
 const ProfilePage = lazy(() => import('../pages/ProfilePage').then((module) => ({ default: module.ProfilePage })))
@@ -28,7 +30,7 @@ const navItems: NavItem[] = [
   { label: 'Cours', path: '/courses', icon: 'book', pages: ['catalog', 'course', 'lesson'] },
   { label: 'Exercices', path: '/exercises', icon: 'exercise', pages: ['exercises', 'exercise'] },
   { label: 'Playground', path: '/playground', icon: 'code', pages: ['playground'] },
-  { label: 'Projets', path: '/projects', icon: 'projects', pages: ['projects'] },
+  { label: 'Projets', path: '/projects', icon: 'projects', pages: ['projects', 'project'] },
   { label: 'Succès', path: '/achievements', icon: 'trophy', pages: ['achievements'] },
   { label: 'Profil', path: '/profile', icon: 'profile', pages: ['profile'] },
 ]
@@ -36,7 +38,7 @@ const mobilePrimaryIds = new Set(['Dashboard', 'Cours', 'Exercices', 'Projets'])
 const mobileItems = navItems.filter((item) => mobilePrimaryIds.has(item.label))
 const moreItems = navItems.filter((item) => !mobilePrimaryIds.has(item.label))
 const routeTitles: Record<AppRoute['page'], string> = {
-  dashboard: 'Dashboard', catalog: 'Catalogue des cours', course: 'Détail du cours', lesson: 'Leçon', exercises: 'Exercices', exercise: 'Exercice', playground: 'Playground', projects: 'Projets', achievements: 'Succès', profile: 'Profil', settings: 'Paramètres', 'not-found': 'Page introuvable',
+  dashboard: 'Dashboard', catalog: 'Catalogue des cours', course: 'Détail du cours', lesson: 'Leçon', exercises: 'Exercices', exercise: 'Exercice', playground: 'Playground', projects: 'Projets', project: 'Projet', achievements: 'Succès', profile: 'Profil', settings: 'Paramètres', 'not-found': 'Page introuvable',
 }
 
 function readPreference(key: string, fallback: string) {
@@ -61,6 +63,7 @@ function RouteView({ route, navigate, displayName, onDisplayNameChange, theme, o
       : <ExerciseDetailPage lessonId={route.lessonId} navigate={navigate} />
     case 'playground': return <PlaygroundPage />
     case 'projects': return <ProjectsPage navigate={navigate} />
+    case 'project': return <ProjectPage projectId={route.projectId} navigate={navigate} />
     case 'achievements': return <AchievementsPage />
     case 'profile': return <ProfilePage displayName={displayName} onDisplayNameChange={onDisplayNameChange} />
     case 'settings': return <SettingsPage theme={theme} onThemeChange={onThemeChange} reducedMotion={reducedMotion} onReducedMotionChange={onReducedMotionChange} />
@@ -70,6 +73,7 @@ function RouteView({ route, navigate, displayName, onDisplayNameChange, theme, o
 
 export default function App() {
   const { route, navigate } = useAppRouter()
+  useLearningClock(['lesson', 'exercise', 'playground', 'projects', 'project'].includes(route.page))
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [theme, setThemeState] = useState<Theme>(() => readPreference('luau-academy.theme', 'dark') === 'light' ? 'light' : 'dark')

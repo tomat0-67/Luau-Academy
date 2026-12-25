@@ -9,6 +9,7 @@ export type AppRoute =
   | { page: 'exercise'; lessonId: string }
   | { page: 'playground' }
   | { page: 'projects' }
+  | { page: 'project'; projectId: string }
   | { page: 'achievements' }
   | { page: 'profile' }
   | { page: 'settings' }
@@ -35,6 +36,7 @@ export function parseRoute(pathname: string): AppRoute {
   if (path === '/settings') return { page: 'settings' }
 
   const segments = path.split('/').filter(Boolean)
+  if (segments.length === 2 && segments[0] === 'projects') return { page: 'project', projectId: safeDecode(segments[1]) }
   if (segments.length === 2 && segments[0] === 'courses') return { page: 'course', courseId: safeDecode(segments[1]) }
   if (segments.length === 2 && segments[0] === 'lessons') return { page: 'lesson', lessonId: safeDecode(segments[1]) }
   if (segments.length === 2 && segments[0] === 'exercises') return { page: 'exercise', lessonId: safeDecode(segments[1]) }

@@ -2,6 +2,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { parseRoute } from './router'
+import { tutorialCourse } from '../learning/course'
+import { readProgress } from '../progression/store'
 
 describe('navigation de l’application', () => {
   beforeEach(() => {
@@ -14,10 +16,10 @@ describe('navigation de l’application', () => {
     fireEvent.click(within(screen.getByRole('navigation', { name: 'Sections' })).getByRole('button', { name: label }))
   }
 
-  it('affiche le dashboard et distingue les données de démonstration', async () => {
+  it('affiche le dashboard et les statistiques locales', async () => {
     render(<App />)
     expect(await screen.findByRole('heading', { name: 'Bonjour, apprenant.' })).toBeInTheDocument()
-    expect(screen.getByLabelText('À propos des données de démonstration')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Statistiques d’apprentissage' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Prochaine leçon recommandée' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Ouvrir la leçon' }))
     expect(await screen.findByRole('heading', { name: 'Introduction à la programmation' })).toBeInTheDocument()
@@ -39,10 +41,13 @@ describe('navigation de l’application', () => {
     expect(await screen.findByRole('heading', { name: 'Découverte de Luau' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Suivant' }))
     expect(await screen.findByRole('heading', { name: 'Variables et constantes' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Marquer comme terminée' }))
-    expect(JSON.parse(window.localStorage.getItem('luau-academy.completed.luau-fondamentaux') ?? '[]')).toContain('variables-constantes')
+    const lesson = tutorialCourse.lessons.find((item) => item.id === 'variables-constantes')!
+    fireEvent.click(screen.getByRole('radio', { name: lesson.quiz.choices[lesson.quiz.answerIndex] }))
+    fireEvent.click(screen.getByRole('button', { name: /Valider la leçon/ }))
+    expect(readProgress().activities).toContainEqual(expect.objectContaining({ kind: 'lesson', id: lesson.id }))
     navigateFromSidebar('Succès')
     expect(await screen.findByRole('heading', { name: 'Première leçon' })).toBeInTheDocument()
+    expect(screen.getByText('1 / 7 débloqués')).toBeInTheDocument()
   })
 
   it('valide un exercice, affiche les indices et conserve les XP', async () => {
@@ -75,9 +80,10 @@ describe('navigation de l’application', () => {
   it('ouvre les pages de pratique et gère une adresse inconnue', async () => {
     render(<App />)
     navigateFromSidebar('Projets')
-    expect(await screen.findByRole('heading', { name: 'Projets complets' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir le projet' }))
-    expect(await screen.findByRole('heading', { name: 'Projets complets' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Logique de checkpoints' })).toBeInTheDocument()
+    fireEvent.click(screen.getAllByRole('button', { name: 'Ouvrir le projet' })[0])
+    expect(await screen.findByRole('heading', { name: 'Logique de checkpoints' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Tester le projet' })).toBeInTheDocument()
     navigateFromSidebar('Playground')
     expect(await screen.findByRole('heading', { name: 'Playground Luau' })).toBeInTheDocument()
     window.history.pushState(null, '', '/inconnue')
