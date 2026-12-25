@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Badge, Button, Card } from '../components/ui'
 import { PlaygroundEditor } from '../editor/PlaygroundEditor'
-import { startProgram, type ProgramHandle, type ProgramResult } from '../runtime/playground'
+import { startProgram, type ExecutionMode, type ProgramHandle, type ProgramResult } from '../runtime/playground'
+import { SceneExplorer } from '../components/SceneExplorer'
 import { blank, normalizeFileName, readWorkspace, saveWorkspace, starter } from '../runtime/workspace'
 import { PageHeader } from './PageParts'
 import { recordProgramRun } from '../progression/store'
 
 export function PlaygroundPage() {
   const [workspace, setWorkspace] = useState(readWorkspace)
+  const [mode, setMode] = useState<ExecutionMode>('simulator')
   const [searchRequest, setSearchRequest] = useState(0)
   const [editorRevision, setEditorRevision] = useState(0)
   const [result, setResult] = useState<ProgramResult | null>(null)
@@ -69,7 +71,7 @@ export function PlaygroundPage() {
     setResult(null)
     setRunning(true)
     try {
-      const handle = startProgram(active.source)
+      const handle = startProgram(active.source, mode)
       run.current = handle
       const output = await handle.result
       if (output.status === 'finished' && active.source.trim()) recordProgramRun()
@@ -86,6 +88,16 @@ export function PlaygroundPage() {
   return <div className="content-page">
     <PageHeader eyebrow="ÉDITEUR" title="Playground Luau" description="Écris et exécute du Luau, puis explore les résultats dans la console." />
     <Card className="playground-panel">
+      <label>Mode d’exécution{' '}
+        <select value={mode} disabled={running} onChange={(event) => {
+          setMode(event.target.value as ExecutionMode)
+          setResult(null)
+        }}>
+          <option value="standard">Luau standard</option>
+          <option value="simulator">Roblox Simulator</option>
+        </select>
+      </label>
+      {mode === 'simulator' && <p className="playground-note">Les API Roblox sont simulées. Cet environnement ne remplace pas Roblox Studio.</p>}
       <div className="playground-toolbar">
         <div className="playground-files" aria-label="Fichiers ouverts">
           {workspace.files.map((file) => <button key={file.id} className={file.id === active.id ? 'file-tab active' : 'file-tab'} aria-pressed={file.id === active.id}
@@ -115,6 +127,7 @@ export function PlaygroundPage() {
       {notice && <p role="status">{notice}</p>}
       <p className="playground-note">Le fichier actif est exécuté seul. Les fichiers sont enregistrés automatiquement sur cet appareil.</p>
     </Card>
+    {mode === 'simulator' && <SceneExplorer objects={result?.scene ?? []} />}
     <Card className="playground-panel">
       <div className="card-heading"><h2>Console</h2><Badge tone={result?.status === 'error' ? 'neutral' : 'blue'}>{running ? 'En cours' : result ? ({ finished: 'Terminé', error: 'Erreur', stopped: 'Interrompu' }[result.status]) : 'En attente'}</Badge></div>
       <div className="playground-console" role="log" aria-live="polite">

@@ -1,5 +1,30 @@
 import { expect, test } from '@playwright/test'
 
+test('sépare Luau et Roblox et affiche les objets dans Explorer', async ({ page }) => {
+  await page.goto('/playground')
+  const editor = page.getByLabel('Éditeur Luau')
+  await editor.fill(`local p = Instance.new("Part")
+p.Name = "Bloc_" .. tostring(math.random(1000, 9999))
+p.Size = Vector3.new(4, 1, 4)
+p.Position = Vector3.new(0, 5, 0)
+p.Anchored = true
+p.Parent = workspace
+print(p.Name)
+local q = Instance.new("Part", workspace)
+q.Name = "Deux"`)
+  await page.getByRole('button', { name: 'Exécuter' }).click()
+  await expect(page.getByRole('log')).toContainText('Bloc_', { timeout: 20000 })
+  const explorer = page.getByRole('region', { name: 'Explorer' })
+  await expect(explorer).toContainText('Workspace')
+  await expect(explorer).toContainText('Deux')
+  await expect(explorer).toContainText('Size')
+  await page.getByLabel('Mode d’exécution').selectOption('standard')
+  await expect(explorer).toHaveCount(0)
+  await editor.fill('print(typeof(Instance), typeof(Vector3), typeof(workspace))')
+  await page.getByRole('button', { name: 'Exécuter' }).click()
+  await expect(page.getByRole('log')).toContainText('nil', { timeout: 20000 })
+})
+
 test('exécute du Luau réel et conserve plusieurs fichiers', async ({ page }) => {
   await page.goto('/playground')
   await expect(page.getByRole('heading', { name: 'Playground Luau' })).toBeVisible()
